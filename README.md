@@ -1,0 +1,41 @@
+# Kalz
+
+A minimal C++ / SDL2 app for Android (and desktop, for testing) with two features:
+
+1. **Food diary**: add foods by name, enter grams, see calories for the day against a goal.
+2. **Nutrients**: tap "Nutrients" to see the day's totals for each nutrient (cholesterol, sugars, potassium, sodium, vitamins, and more).
+
+## Files
+
+| File | What it does |
+|---|---|
+| `src/food_data.h` | Food and nutrient data (430 USDA Foundation Foods, per 100 g). Generated. |
+| `src/core.h`, `src/core.cpp` | Food search, diary, daily totals, saving. No SDL. |
+| `src/main.cpp` | The screens and touch handling (SDL2 + SDL_ttf). |
+| `tools/generate_food_data.py` | Rebuilds `food_data.h` from the USDA CSV files. |
+| `tests/test_core.cpp` | Tests for the core logic. |
+
+The diary is saved as `diary.txt` in the app's private storage folder.
+
+## Building
+
+**Tests (any PC with g++):**
+
+    g++ -std=c++17 -Wall -Wextra -O2 tests/test_core.cpp src/core.cpp -o test_core
+    ./test_core
+
+**App on desktop (needs SDL2 and SDL2_ttf installed):**
+
+    g++ -std=c++17 -Wall -Wextra -O2 src/*.cpp -lSDL2 -lSDL2_ttf -o food_tracker
+
+**Android (Cxxdroid):** add all `.cpp` files from `src/` to the project, and link SDL2 and SDL2_ttf the same way your other SDL2 projects do.
+
+## Fonts
+
+The app looks for a system font (Roboto or Noto on Android). If none is found, put any `.ttf` file in the app's folder and name it `font.ttf`.
+
+## Notes
+
+- Values with no data show as "no data" (not zero). Vitamins D, A and B12 are often missing for plant foods.
+- The food list is small (430 foods). Adding more means adding more food data to `food_data.h`; the SR Legacy dataset uses the same CSV layout as the Foundation Foods one.
+- The calorie goal is 2000 kcal by default. It is stored in `diary.txt` as the `G` line, so it can be edited there until a settings screen is added.

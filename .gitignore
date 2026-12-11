@@ -1,0 +1,4 @@
+*.o
+test_core
+food_tracker
+test_diary.txt
