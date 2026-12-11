@@ -108,11 +108,6 @@ public:
     // ---------- Frame ----------
 
     void draw() {
-        int pw = 0, ph = 0;
-        SDL_GetRendererOutputSize(ren_, &pw, &ph);
-        offX_ = (pw - kLogicalW * scale_) / 2.0f;
-        offY_ = (ph - kLogicalH * scale_) / 2.0f;
-
         buttons_.clear();
         listRect_ = Rect{0, 0, 0, 0};
         maxScroll_ = 0;
@@ -306,9 +301,10 @@ private:
 
     // ---------- Coordinates ----------
 
+    // SDL already converts mouse and touch positions into the 400 x 860 layout
+    // space when SDL_RenderSetLogicalSize is used, so nothing to convert here.
     Rect toLogical(int px, int py) const {
-        return Rect{static_cast<int>((px - offX_) / scale_),
-                    static_cast<int>((py - offY_) / scale_), 0, 0};
+        return Rect{px, py, 0, 0};
     }
 
     // ---------- Drawing primitives ----------
@@ -661,7 +657,6 @@ private:
     SDL_Renderer* ren_;
     Fonts f_;
     float scale_;
-    float offX_ = 0.0f, offY_ = 0.0f;
     std::string path_;
 
     Tracker tracker_;
