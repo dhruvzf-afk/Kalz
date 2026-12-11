@@ -1,0 +1,91 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, apk-build]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download SDL2 and SDL2_ttf sources
+        run: |
+          set -euo pipefail
+          mkdir -p third_party
+          cd third_party
+          curl -fsSL -o sdl2.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-2.30.9/SDL2-2.30.9.tar.gz
+          curl -fsSL -o ttf.tar.gz https://github.com/libsdl-org/SDL_ttf/releases/download/release-2.22.0/SDL2_ttf-2.22.0.tar.gz
+          tar xzf sdl2.tar.gz
+          tar xzf ttf.tar.gz
+
+      - name: Assemble the Android project
+        run: |
+          set -euo pipefail
+          SDL=third_party/SDL2-2.30.9
+          TTF=third_party/SDL2_ttf-2.22.0
+          OUT=build-android
+
+          # Start from SDL's own Android project template
+          cp -r "$SDL/android-project" "$OUT"
+          JNI="$OUT/app/jni"
+
+          # SDL and SDL_ttf sources
+          mkdir -p "$JNI/SDL"
+          cp -r "$SDL/src" "$SDL/include" "$SDL/Android.mk" "$JNI/SDL/"
+          cp -r "$TTF" "$JNI/SDL2_ttf"
+
+          # Our app
+          cp src/main.cpp src/core.cpp src/core.h src/food_data.h "$JNI/src/"
+          cp android/Android.mk "$JNI/src/Android.mk"
+          cp android/Application.mk "$JNI/Application.mk"
+          rm -f "$JNI/src/CMakeLists.txt"
+
+          # App name, package id, portrait, supported phones
+          sed -i 's/>Game</>Kalz</' "$OUT/app/src/main/res/values/strings.xml"
+          sed -i 's/android:launchMode="singleInstance"/android:launchMode="singleInstance"\n            android:screenOrientation="portrait"/' "$OUT/app/src/main/AndroidManifest.xml"
+
+          NDK_VER=$(ls "$ANDROID_SDK_ROOT/ndk" | sort -V | tail -1)
+          echo "Using NDK $NDK_VER"
+          G="$OUT/app/build.gradle"
+          sed -i 's/minSdkVersion 19/minSdkVersion 21\n        applicationId "com.dhruvzf.kalz"/' "$G"
+          sed -i "s/compileSdkVersion 34/compileSdkVersion 34\n    ndkVersion \"$NDK_VER\"/" "$G"
+          sed -i 's/arguments "APP_PLATFORM=android-19"/arguments "APP_PLATFORM=android-21", "SUPPORT_HARFBUZZ=false"/' "$G"
+          sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'/abiFilters 'armeabi-v7a', 'arm64-v8a'/" "$G"
+          grep -nE 'applicationId|ndkVersion|minSdk|abiFilters|arguments' "$G"
+
+      - name: Build debug APK
+        working-directory: build-android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Name the APK
+        run: cp build-android/app/build/outputs/apk/debug/app-debug.apk Kalz.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kalz-apk
+          path: Kalz.apk
+
+      - name: Publish to Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Kalz.apk \
+            --title "Kalz (latest build)" \
+            --target "$GITHUB_SHA" \
+            --notes "Debug-signed APK built from commit ${GITHUB_SHA::7}. Download Kalz.apk on your phone and allow installs from unknown sources."

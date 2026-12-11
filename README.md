@@ -30,6 +30,10 @@ The diary is saved as `diary.txt` in the app's private storage folder.
 
 **Android (Cxxdroid):** add all `.cpp` files from `src/` to the project, and link SDL2 and SDL2_ttf the same way your other SDL2 projects do.
 
+## Getting the APK
+
+Every push to `main` builds `Kalz.apk` on GitHub (Actions tab, "Build APK"). Open the repo's **Releases** page on your phone, download `Kalz.apk` from "Kalz (latest build)", and install it (Android will ask you to allow installs from this source). The APK is debug-signed, which is fine for personal use.
+
 ## Fonts
 
 The app looks for a system font (Roboto or Noto on Android). If none is found, put any `.ttf` file in the app's folder and name it `font.ttf`.
