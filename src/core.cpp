@@ -10,6 +10,19 @@
 
 namespace {
 
+// Shown first when the search box is empty. Names must match kFoods exactly.
+const char* const kPopular[] = {
+    "Roti / chapati", "White rice (chawal), cooked", "Dal tadka (toor dal)", "Idli",
+    "Masala dosa (with filling)", "Paratha, plain", "Chicken curry", "Paneer (approximate)",
+    "Egg (anda), boiled", "Curd / yogurt (dahi), whole milk", "Milk, whole (cow)",
+    "Masala chai (with milk and sugar)", "Samosa", "Rajma masala (kidney bean curry)",
+    "Chole (chickpea curry)", "Sambar", "Poha (flattened rice)", "Upma",
+    "Khichdi (rice and moong dal)", "Chicken biryani", "Naan", "Banana (kela), raw",
+    "Apple (seb), raw", "Potato (aloo), boiled", "Ghee (clarified butter)",
+    "Aloo gobi (potato and cauliflower)", "Palak paneer", "Paneer butter masala",
+    "Butter chicken", "Raita (yogurt with cucumber)",
+};
+
 std::string lower(std::string s) {
     for (char& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     return s;
@@ -84,11 +97,27 @@ std::vector<std::size_t> Tracker::search(const std::string& query, std::size_t m
     std::vector<std::size_t> starts, contains;
     std::vector<std::string> words = splitWords(query);
 
-    for (std::size_t i = 0; i < kFoodCount; ++i) {
-        if (words.empty()) {
-            starts.push_back(i);  // empty search: list foods alphabetically
-            continue;
+    if (words.empty()) {
+        // Empty search: popular foods first, then the rest alphabetically
+        std::vector<bool> used(kFoodCount, false);
+        std::vector<std::size_t> result;
+        for (const char* name : kPopular) {
+            for (std::size_t i = 0; i < kFoodCount; ++i) {
+                if (!used[i] && std::string(kFoods[i].name) == name) {
+                    used[i] = true;
+                    result.push_back(i);
+                    break;
+                }
+            }
         }
+        for (std::size_t i = 0; i < kFoodCount && result.size() < maxResults; ++i) {
+            if (!used[i]) result.push_back(i);
+        }
+        if (result.size() > maxResults) result.resize(maxResults);
+        return result;
+    }
+
+    for (std::size_t i = 0; i < kFoodCount; ++i) {
         std::string name = lower(kFoods[i].name);
         bool allWords = true;
         for (const std::string& w : words) {
@@ -99,6 +128,15 @@ std::vector<std::size_t> Tracker::search(const std::string& query, std::size_t m
         if (name.rfind(words[0], 0) == 0) starts.push_back(i);
         else contains.push_back(i);
     }
+
+    // Shorter names first (simpler, more generic foods), then alphabetical
+    auto byLength = [](std::size_t a, std::size_t b) {
+        const std::size_t la = std::string(kFoods[a].name).size();
+        const std::size_t lb = std::string(kFoods[b].name).size();
+        return la != lb ? la < lb : a < b;
+    };
+    std::stable_sort(starts.begin(), starts.end(), byLength);
+    std::stable_sort(contains.begin(), contains.end(), byLength);
 
     std::vector<std::size_t> result;
     result.reserve(std::min(maxResults, starts.size() + contains.size()));
@@ -111,6 +149,10 @@ std::vector<std::size_t> Tracker::search(const std::string& query, std::size_t m
         result.push_back(i);
     }
     return result;
+}
+
+float bowlGrams(const FoodRecord& food, float bowlMl) {
+    return food.gramsPerMl > 0.0f ? food.gramsPerMl * bowlMl : -1.0f;
 }
 
 const FoodRecord* Tracker::findFood(const std::string& name) {

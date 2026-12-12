@@ -1,0 +1,1909 @@
+{
+ "_comment": "Home-style Indian dishes estimated from USDA ingredient data. Ingredient keys are defined in build_food_data.py (INGREDIENTS). Amounts are grams for the whole batch. 'loss' is water lost while cooking (grams). 'density' is grams per ml, used for bowl measures; leave it out for foods not eaten by the bowl. These are estimates and are marked as such in the app.",
+ "recipes": [
+  {
+   "name": "Paneer (approximate)",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "paneer",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Dal tadka (toor dal)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "toor_boiled",
+     250
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger",
+     3
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "coriander_leaves",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Moong dal (yellow)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "moong_boiled",
+     250
+    ],
+    [
+     "water",
+     200
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Masoor dal (red lentils)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "lentil_boiled",
+     250
+    ],
+    [
+     "water",
+     200
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Chana dal (split chickpea)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "chana_boiled",
+     250
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Dal makhani",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "blackbean_boiled",
+     150
+    ],
+    [
+     "rajma_boiled",
+     50
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "butter",
+     35
+    ],
+    [
+     "cream",
+     50
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger",
+     4
+    ],
+    [
+     "water",
+     250
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "salt",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Rajma masala (kidney bean curry)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rajma_boiled",
+     250
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "garlic",
+     6
+    ],
+    [
+     "ginger",
+     4
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Chole (chickpea curry)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "chana_boiled",
+     250
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "garlic",
+     6
+    ],
+    [
+     "ginger",
+     4
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Lobia curry (black-eyed pea)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "lobia_boiled",
+     250
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Sambar",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "toor_boiled",
+     150
+    ],
+    [
+     "water",
+     350
+    ],
+    [
+     "tamarind",
+     10
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "eggplant",
+     40
+    ],
+    [
+     "okra",
+     40
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "tomato",
+     50
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "curry_powder",
+     5
+    ],
+    [
+     "salt",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Rasam",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "tomato",
+     150
+    ],
+    [
+     "toor_boiled",
+     30
+    ],
+    [
+     "tamarind",
+     10
+    ],
+    [
+     "water",
+     500
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "pepper",
+     2
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Kadhi (besan and yogurt)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "yogurt",
+     200
+    ],
+    [
+     "besan",
+     30
+    ],
+    [
+     "water",
+     400
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Khichdi (rice and moong dal)",
+   "density": 0.9,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_cooked",
+     200
+    ],
+    [
+     "moong_boiled",
+     150
+    ],
+    [
+     "water",
+     250
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Jeera rice (cumin rice)",
+   "density": 0.65,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_cooked",
+     400
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "cumin",
+     3
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Vegetable pulao",
+   "density": 0.65,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_cooked",
+     350
+    ],
+    [
+     "peas",
+     40
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Curd rice",
+   "density": 0.9,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_cooked",
+     250
+    ],
+    [
+     "yogurt",
+     200
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Lemon rice",
+   "density": 0.65,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_cooked",
+     300
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "peanuts",
+     15
+    ],
+    [
+     "lemon_juice",
+     15
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Poha (flattened rice)",
+   "density": 0.55,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_raw",
+     120
+    ],
+    [
+     "water",
+     200
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "potato_boiled",
+     80
+    ],
+    [
+     "peanuts",
+     20
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "lemon_juice",
+     10
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "coriander_leaves",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Sabudana khichdi",
+   "density": 0.6,
+   "loss": 0,
+   "ingredients": [
+    [
+     "tapioca_pearl",
+     60
+    ],
+    [
+     "water",
+     60
+    ],
+    [
+     "peanuts",
+     20
+    ],
+    [
+     "potato_boiled",
+     50
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Aloo gobi (potato and cauliflower)",
+   "density": 0.6,
+   "loss": 100,
+   "ingredients": [
+    [
+     "potato_raw",
+     250
+    ],
+    [
+     "cauliflower",
+     250
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Aloo jeera (cumin potatoes)",
+   "density": 0.7,
+   "loss": 0,
+   "ingredients": [
+    [
+     "potato_boiled",
+     400
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "cumin",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "coriander_leaves",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Bhindi masala (okra)",
+   "density": 0.55,
+   "loss": 80,
+   "ingredients": [
+    [
+     "okra",
+     300
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Baingan bharta (smoked brinjal)",
+   "density": 0.8,
+   "loss": 100,
+   "ingredients": [
+    [
+     "eggplant",
+     400
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Lauki sabzi (bottle gourd)",
+   "density": 0.8,
+   "loss": 60,
+   "ingredients": [
+    [
+     "bottle_gourd",
+     400
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Cabbage sabzi (patta gobi)",
+   "density": 0.5,
+   "loss": 60,
+   "ingredients": [
+    [
+     "cabbage",
+     300
+    ],
+    [
+     "peas",
+     30
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Karela fry (bitter gourd)",
+   "density": 0.5,
+   "loss": 60,
+   "ingredients": [
+    [
+     "bitter_gourd",
+     250
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Matar paneer",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "paneer",
+     150
+    ],
+    [
+     "peas",
+     150
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "cream",
+     20
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Paneer butter masala",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "paneer",
+     200
+    ],
+    [
+     "tomato",
+     250
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "butter",
+     30
+    ],
+    [
+     "cream",
+     50
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "cashew",
+     20
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "salt",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Butter chicken",
+   "density": 0.95,
+   "loss": 60,
+   "ingredients": [
+    [
+     "chicken_raw",
+     400
+    ],
+    [
+     "yogurt",
+     100
+    ],
+    [
+     "tomato",
+     300
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "butter",
+     50
+    ],
+    [
+     "cream",
+     80
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "cashew",
+     20
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "ginger",
+     7
+    ],
+    [
+     "garam_masala",
+     4
+    ],
+    [
+     "salt",
+     6
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Chicken tikka (grilled)",
+   "density": -1,
+   "loss": 100,
+   "ingredients": [
+    [
+     "chicken_breast_raw",
+     400
+    ],
+    [
+     "yogurt",
+     80
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "lemon_juice",
+     10
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Tandoori chicken",
+   "density": -1,
+   "loss": 120,
+   "ingredients": [
+    [
+     "chicken_raw",
+     500
+    ],
+    [
+     "yogurt",
+     100
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "lemon_juice",
+     10
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "salt",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Mutton curry (goat)",
+   "density": 0.95,
+   "loss": 150,
+   "ingredients": [
+    [
+     "goat_raw",
+     400
+    ],
+    [
+     "onion",
+     200
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "oil",
+     60
+    ],
+    [
+     "yogurt",
+     50
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "ginger",
+     10
+    ],
+    [
+     "garam_masala",
+     4
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     6
+    ],
+    [
+     "water",
+     300
+    ]
+   ]
+  },
+  {
+   "name": "Keema (minced goat)",
+   "density": 0.85,
+   "loss": 60,
+   "ingredients": [
+    [
+     "goat_raw",
+     300
+    ],
+    [
+     "peas",
+     100
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Egg curry",
+   "density": 1.0,
+   "loss": 100,
+   "ingredients": [
+    [
+     "egg_boiled",
+     300
+    ],
+    [
+     "onion",
+     150
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Egg bhurji (spiced scrambled eggs)",
+   "density": 0.8,
+   "loss": 0,
+   "ingredients": [
+    [
+     "egg_scrambled",
+     200
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "tomato",
+     50
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Prawn curry",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "shrimp_raw",
+     300
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "coconut_milk",
+     100
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Raita (yogurt with cucumber)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "yogurt",
+     200
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sweet lassi",
+   "density": 1.03,
+   "loss": 0,
+   "ingredients": [
+    [
+     "yogurt",
+     150
+    ],
+    [
+     "milk",
+     100
+    ],
+    [
+     "sugar",
+     20
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Mango lassi",
+   "density": 1.03,
+   "loss": 0,
+   "ingredients": [
+    [
+     "yogurt",
+     150
+    ],
+    [
+     "mango",
+     100
+    ],
+    [
+     "milk",
+     50
+    ],
+    [
+     "sugar",
+     10
+    ],
+    [
+     "water",
+     50
+    ]
+   ]
+  },
+  {
+   "name": "Chaas (salted buttermilk)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "yogurt",
+     100
+    ],
+    [
+     "water",
+     200
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Masala chai (with milk and sugar)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "milk",
+     80
+    ],
+    [
+     "tea",
+     70
+    ],
+    [
+     "sugar",
+     10
+    ],
+    [
+     "ginger",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Kheer (rice pudding)",
+   "density": 1.05,
+   "loss": 150,
+   "ingredients": [
+    [
+     "milk",
+     500
+    ],
+    [
+     "rice_raw",
+     40
+    ],
+    [
+     "sugar",
+     50
+    ],
+    [
+     "cashew",
+     10
+    ],
+    [
+     "raisins",
+     10
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gajar halwa (carrot halwa)",
+   "density": 1.0,
+   "loss": 400,
+   "ingredients": [
+    [
+     "carrot",
+     500
+    ],
+    [
+     "milk",
+     300
+    ],
+    [
+     "sugar",
+     80
+    ],
+    [
+     "ghee",
+     40
+    ],
+    [
+     "cashew",
+     15
+    ],
+    [
+     "raisins",
+     15
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Suji halwa (semolina halwa)",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "semolina",
+     100
+    ],
+    [
+     "ghee",
+     60
+    ],
+    [
+     "sugar",
+     100
+    ],
+    [
+     "water",
+     300
+    ]
+   ]
+  },
+  {
+   "name": "Besan ladoo",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "besan",
+     150
+    ],
+    [
+     "ghee",
+     90
+    ],
+    [
+     "sugar",
+     80
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gulab jamun (in syrup)",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "milk_powder",
+     100
+    ],
+    [
+     "maida",
+     30
+    ],
+    [
+     "milk",
+     30
+    ],
+    [
+     "ghee",
+     15
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "sugar",
+     50
+    ],
+    [
+     "water",
+     50
+    ]
+   ]
+  },
+  {
+   "name": "Jalebi",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "maida",
+     100
+    ],
+    [
+     "yogurt",
+     20
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "sugar",
+     120
+    ],
+    [
+     "water",
+     60
+    ]
+   ]
+  },
+  {
+   "name": "Aloo paratha",
+   "density": -1,
+   "loss": 15,
+   "ingredients": [
+    [
+     "atta",
+     100
+    ],
+    [
+     "potato_boiled",
+     80
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "water",
+     55
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Besan chilla",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "besan",
+     60
+    ],
+    [
+     "water",
+     90
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "tomato",
+     20
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Dhokla (steamed besan cake)",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "besan",
+     100
+    ],
+    [
+     "yogurt",
+     80
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "lemon_juice",
+     5
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Aloo tikki",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "potato_boiled",
+     300
+    ],
+    [
+     "maida",
+     20
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Coconut chutney",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "coconut",
+     60
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "ginger",
+     3
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  }
+ ]
+}

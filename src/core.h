@@ -29,8 +29,10 @@ public:
     bool load(const std::string& path);
     bool save(const std::string& path) const;
 
-    // Food search: case-insensitive, matches any word in the name.
-    // Returns indexes into kFoods, best matches first, at most maxResults.
+    // Food search: case-insensitive, every word must appear in the name.
+    // Returns indexes into kFoods, best matches first (names starting with the first
+    // word, shorter names first), at most maxResults. An empty query lists popular
+    // Indian foods first.
     static std::vector<std::size_t> search(const std::string& query, std::size_t maxResults = 40);
 
     // Diary changes
@@ -50,6 +52,18 @@ public:
 private:
     std::vector<DiaryEntry> entries_;
 };
+
+// Household bowl sizes, from the ICMR-NIN Dietary Guidelines for Indians (2024):
+// small katori 155 ml, medium katori 200 ml, large katori 360 ml.
+struct BowlSize {
+    const char* label;
+    float ml;
+};
+constexpr BowlSize kBowls[] = {{"Small", 155.0f}, {"Medium", 200.0f}, {"Large", 360.0f}};
+constexpr int kBowlCount = 3;
+
+// Grams in one bowl of this food (density x bowl volume), or -1 if the density is unknown.
+float bowlGrams(const FoodRecord& food, float bowlMl);
 
 // Today's date as "YYYY-MM-DD" in the device's local time
 std::string todayString();

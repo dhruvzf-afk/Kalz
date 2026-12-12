@@ -172,7 +172,7 @@ public:
             results_ = Tracker::search(query_);
             scroll_ = 0;
         } else {
-            appendGramsKey(text);
+            appendAmountKey(text);
         }
     }
 
@@ -183,8 +183,8 @@ public:
                 results_ = Tracker::search(query_);
                 scroll_ = 0;
             } else if (screen_ == Screen::Search) {
-                freshGrams_ = false;
-                if (!grams_.empty()) grams_.pop_back();
+                freshAmount_ = false;
+                if (!amount_.empty()) amount_.pop_back();
             }
         } else if (k == SDLK_RETURN || k == SDLK_KP_ENTER) {
             if (screen_ == Screen::Search && chosen_ >= 0) addChosen();
@@ -249,13 +249,22 @@ private:
 
     void chooseFood(std::size_t foodIndex) {
         chosen_ = static_cast<int>(foodIndex);
-        grams_ = "100";
-        freshGrams_ = true;
+        unit_ = 0;
+        amount_ = "100";
+        freshAmount_ = true;
         scroll_ = 0;
     }
 
+    // Switch between grams (0) and a bowl size (1 = small, 2 = medium, 3 = large)
+    void setUnit(int unit) {
+        if (unit == unit_) return;
+        unit_ = unit;
+        amount_ = unit == 0 ? "100" : "1";
+        freshAmount_ = true;
+    }
+
     void addChosen() {
-        const float g = parseGrams();
+        const float g = gramsEntered();
         if (chosen_ < 0 || g <= 0) return;
         tracker_.addEntry(DiaryEntry{viewDate_, kFoods[chosen_].name, g});
         save();
@@ -273,25 +282,35 @@ private:
         }
     }
 
-    float parseGrams() const {
-        return std::strtof(grams_.c_str(), nullptr);
+    float amountValue() const {
+        return std::strtof(amount_.c_str(), nullptr);
     }
 
-    void appendGramsKey(const std::string& s) {
+    // Grams for the amount typed. In bowl mode this is bowls x grams per bowl for
+    // this food (0 if the food has no bowl size).
+    float gramsEntered() const {
+        const float a = amountValue();
+        if (unit_ == 0) return a;
+        if (chosen_ < 0) return 0.0f;
+        const float perBowl = bowlGrams(kFoods[chosen_], kBowls[unit_ - 1].ml);
+        return perBowl > 0 ? a * perBowl : 0.0f;
+    }
+
+    void appendAmountKey(const std::string& s) {
         if (s.size() != 1) return;
         const char c = s[0];
         if (!(std::isdigit(static_cast<unsigned char>(c)) || c == '.')) return;
-        if (c == '.' && !freshGrams_ && grams_.find('.') != std::string::npos) return;
-        if (freshGrams_) {
-            grams_ = (c == '.') ? "0." : std::string(1, c);
-            freshGrams_ = false;
+        if (c == '.' && !freshAmount_ && amount_.find('.') != std::string::npos) return;
+        if (freshAmount_) {
+            amount_ = (c == '.') ? "0." : std::string(1, c);
+            freshAmount_ = false;
             return;
         }
-        if (grams_.size() >= 6) return;
-        if (grams_ == "0" && c != '.') {
-            grams_ = std::string(1, c);
+        if (amount_.size() >= 6) return;
+        if (amount_ == "0" && c != '.') {
+            amount_ = std::string(1, c);
         } else {
-            grams_ += c;
+            amount_ += c;
         }
     }
 
@@ -520,7 +539,7 @@ private:
         else textIn(query_, f_.body, kInk, inside);
 
         const int listTop = 160;
-        const int rowH = 60;
+        const int rowH = 66;
         listRect_ = Rect{0, listTop, W, kLogicalH - listTop};
         maxScroll_ = std::max(0, static_cast<int>(results_.size()) * rowH - listRect_.h);
         scroll_ = clampScroll(scroll_);
@@ -535,11 +554,11 @@ private:
             const int rowTop = listTop + static_cast<int>(n) * rowH - scroll_;
             if (rowTop + rowH <= listTop || rowTop >= kLogicalH) continue;
 
-            textIn(fit(food.name, f_.body, W - 150), f_.body, kInk,
-                   Rect{24, rowTop, W - 150, rowH});
+            text(fit(food.name, f_.body, W - 48), f_.body, kInk, 24, rowTop + 10);
             const int kcal = static_cast<int>(std::lround(food.per100g[kcalIdx_]));
-            textIn(std::to_string(kcal) + " kcal", f_.small, kMuted,
-                   Rect{W - 130, rowTop, 106, rowH}, Align::Right);
+            std::string detail = std::to_string(kcal) + " kcal per 100 g";
+            if (food.estimate) detail += "  ·  estimate";
+            text(detail, f_.small, kMuted, 24, rowTop + 38);
             hline(24, W - 24, rowTop + rowH - 1, kLine);
             rowButton(rowTop, rowH, [this, foodIndex] { chooseFood(foodIndex); });
         }
@@ -549,22 +568,59 @@ private:
     void drawAmountEntry() {
         const int W = kLogicalW;
         const FoodRecord& food = kFoods[chosen_];
-        const float g = parseGrams();
+        const float g = gramsEntered();
+        const float amount = amountValue();
 
-        textIn(fit(food.name, f_.body, W - 32), f_.body, kInk, Rect{16, 92, W - 32, 36}, Align::Center);
+        textIn(fit(food.name, f_.body, W - 32), f_.body, kInk, Rect{16, 84, W - 32, 32}, Align::Center);
+        if (food.estimate) {
+            textIn("Estimated from USDA ingredients", f_.small, kMuted, Rect{16, 112, W - 32, 20}, Align::Center);
+        }
 
-        // Grams being typed
-        textIn((grams_.empty() ? std::string("0") : grams_) + " g", f_.big, kInk,
-               Rect{0, 140, W, 64}, Align::Center);
+        // Amount being typed, in grams or bowls
+        const std::string unitWord = unit_ == 0 ? " g" : (amount == 1.0f ? " bowl" : " bowls");
+        textIn((amount_.empty() ? std::string("0") : amount_) + unitWord, f_.big, kInk,
+               Rect{0, 134, W, 60}, Align::Center);
+
+        // Caption: what the amount means in the other unit
+        std::string caption;
+        if (unit_ > 0) {
+            const BowlSize& b = kBowls[unit_ - 1];
+            caption = amountText(g, "g") + "  ·  " + b.label + " bowl (" +
+                      std::to_string(static_cast<int>(b.ml)) + " ml)";
+        } else if (bowlGrams(food, kBowls[1].ml) > 0 && g > 0) {
+            char buf[64];
+            std::snprintf(buf, sizeof buf, "about %.1f medium bowl (200 ml)", g / bowlGrams(food, kBowls[1].ml));
+            caption = buf;
+        } else if (bowlGrams(food, kBowls[1].ml) <= 0) {
+            caption = "No bowl size for this food";
+        }
+        textIn(caption, f_.small, kMuted, Rect{0, 194, W, 22}, Align::Center);
+
+        // Unit selector: grams or a bowl size
+        const char* unitLabels[4] = {"Grams", "Small", "Medium", "Large"};
+        for (int i = 0; i < 4; ++i) {
+            Rect r{16 + i * 94, 222, 86, 40};
+            const bool available = i == 0 || bowlGrams(food, kBowls[i - 1].ml) > 0;
+            const bool selected = i == unit_;
+            if (selected) {
+                fill(r, kInk);
+                textIn(unitLabels[i], f_.small, kWhite, r, Align::Center);
+            } else {
+                frame(r, kLine);
+                textIn(unitLabels[i], f_.small, available ? kInk : kLine, r, Align::Center);
+            }
+            if (available) button(r, [this, i] { setUnit(i); });
+        }
 
         // Quick amounts
-        const char* quick[] = {"50", "100", "150", "200"};
+        const char* quickGrams[] = {"50", "100", "150", "200"};
+        const char* quickBowls[] = {"0.5", "1", "1.5", "2"};
         for (int i = 0; i < 4; ++i) {
-            Rect r{16 + i * 94, 216, 86, 44};
+            Rect r{16 + i * 94, 274, 86, 40};
             frame(r, kLine);
-            textIn(quick[i], f_.small, kInk, r, Align::Center);
-            const std::string value = quick[i];
-            button(r, [this, value] { grams_ = value; freshGrams_ = true; });
+            const std::string value = unit_ == 0 ? quickGrams[i] : quickBowls[i];
+            textIn(value, f_.small, kInk, r, Align::Center);
+            button(r, [this, value] { amount_ = value; freshAmount_ = true; });
         }
 
         // Number pad
@@ -576,17 +632,17 @@ private:
         };
         for (int row = 0; row < 4; ++row) {
             for (int col = 0; col < 3; ++col) {
-                Rect r{16 + col * 125, 280 + row * 56, 117, 52};
+                Rect r{16 + col * 125, 326 + row * 56, 117, 52};
                 const std::string key = keys[row][col];
                 frame(r, kLine);
                 textIn(key, f_.body, kInk, r, Align::Center);
                 if (key == "Del") {
                     button(r, [this] {
-                        freshGrams_ = false;
-                        if (!grams_.empty()) grams_.pop_back();
+                        freshAmount_ = false;
+                        if (!amount_.empty()) amount_.pop_back();
                     });
                 } else {
-                    button(r, [this, key] { appendGramsKey(key); });
+                    button(r, [this, key] { appendAmountKey(key); });
                 }
             }
         }
@@ -594,14 +650,14 @@ private:
         // Result for this amount
         const float kcal = food.per100g[kcalIdx_] * g / 100.0f;
         textIn(std::to_string(static_cast<int>(std::lround(kcal))) + " kcal", f_.title, kInk,
-               Rect{0, 524, W, 40}, Align::Center);
+               Rect{0, 560, W, 40}, Align::Center);
         const auto macro = [&](int idx) {
             if (idx < 0 || food.per100g[idx] < 0) return std::string("-");
             return amountText(food.per100g[idx] * g / 100.0f, "g");
         };
         const std::string macros =
             "Protein " + macro(protIdx_) + "   Carbs " + macro(carbIdx_) + "   Fat " + macro(fatIdx_);
-        textIn(macros, f_.small, kMuted, Rect{0, 568, W, 24}, Align::Center);
+        textIn(macros, f_.small, kMuted, Rect{0, 604, W, 24}, Align::Center);
 
         // Buttons
         secondary(Rect{16, kBtnY, 128, kBtnH}, "Cancel", [this] { navigateBack(); });
@@ -682,8 +738,9 @@ private:
     std::string query_;
     std::vector<std::size_t> results_;
     int chosen_ = -1;               // index into kFoods, -1 = picking
-    std::string grams_ = "100";
-    bool freshGrams_ = true;        // next digit replaces the amount
+    std::string amount_ = "100";    // typed number: grams, or bowls when unit_ > 0
+    int unit_ = 0;                  // 0 = grams, 1 = small, 2 = medium, 3 = large bowl
+    bool freshAmount_ = true;       // next digit replaces the amount
 };
 
 }  // namespace
