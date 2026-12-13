@@ -82,21 +82,29 @@ constexpr DailyValue kDailyValues[] = {
     {"FOLATE", 400, false},    {"VIT_B12", 2.4f, false},
 };
 
-// Open a font at a size scaled to the device, so text stays sharp.
-TTF_Font* openFont(int basePt, float scale, bool bold) {
-    static const char* candidates[] = {
-        "/system/fonts/Roboto-Regular.ttf",       // Android
-        "/system/fonts/NotoSans-Regular.ttf",     // Android
-        "/system/fonts/DroidSans.ttf",            // older Android
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",  // Linux
-        "/Library/Fonts/Arial.ttf",               // macOS
-        "C:\\Windows\\Fonts\\arial.ttf",          // Windows
-        "font.ttf",                               // put a font next to the app
-    };
+enum class FontKind { Sans, SansBold, Serif };
+
+// Open a font at a size scaled to the device, so text stays sharp. The app ships
+// Inter (text) and Source Serif (headings); system fonts are the fallback.
+TTF_Font* openFont(int basePt, float scale, FontKind kind) {
+    static const char* sans[] = {"fonts/sans.ttf", "/system/fonts/Roboto-Regular.ttf",
+        "/system/fonts/NotoSans-Regular.ttf", "/system/fonts/DroidSans.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/Library/Fonts/Arial.ttf",
+        "C:\\Windows\\Fonts\\arial.ttf", "font.ttf"};
+    static const char* sansBold[] = {"fonts/sans_bold.ttf"};
+    static const char* serif[] = {"fonts/serif.ttf"};
+    const char* const* list = sans;
+    std::size_t count = sizeof sans / sizeof sans[0];
+    if (kind == FontKind::SansBold) { list = sansBold; count = 1; }
+    if (kind == FontKind::Serif) { list = serif; count = 1; }
     const int pt = static_cast<int>(basePt * scale + 0.5f);
-    for (const char* path : candidates) {
-        if (TTF_Font* f = TTF_OpenFont(path, pt)) {
-            if (bold) TTF_SetFontStyle(f, TTF_STYLE_BOLD);
+    for (std::size_t i = 0; i < count; ++i) {
+        if (TTF_Font* f = TTF_OpenFont(list[i], pt)) return f;
+    }
+    // Bundled bold or serif font missing: use the regular font, made bold
+    if (kind != FontKind::Sans) {
+        if (TTF_Font* f = openFont(basePt, scale, FontKind::Sans)) {
+            TTF_SetFontStyle(f, TTF_STYLE_BOLD);
             return f;
         }
     }
@@ -293,12 +301,28 @@ private:
         scroll_ = 0;
     }
 
-    // Switch between grams (0) and a bowl size (1 = small, 2 = medium, 3 = large)
+    // Switch the measuring unit (an index into kUnits)
     void setUnit(int unit) {
         if (unit == unit_) return;
         unit_ = unit;
-        amount_ = unit == 0 ? "100" : "1";
+        amount_ = quickAmounts(unit)[1];
         freshAmount_ = true;
+    }
+
+    // Four quick amounts for a unit; the second one is the starting amount
+    static const char* const* quickAmounts(int unit) {
+        static const char* const kGrams[] = {"50", "100", "150", "200"};
+        static const char* const kOunces[] = {"2", "3", "4", "8"};
+        static const char* const kSpoons[] = {"0.5", "1", "2", "3"};
+        static const char* const kTbsp[] = {"0.5", "1", "2", "4"};
+        static const char* const kBig[] = {"0.5", "1", "1.5", "2"};
+        static const char* const kMl[] = {"100", "200", "250", "500"};
+        if (unit == 0) return kGrams;
+        if (unit == 1) return kOunces;
+        if (unit == 2) return kSpoons;
+        if (unit == 3) return kTbsp;
+        if (unit == 9) return kMl;
+        return kBig;
     }
 
     void setRegion(int region) {
@@ -330,14 +354,13 @@ private:
         return std::strtof(amount_.c_str(), nullptr);
     }
 
-    // Grams for the amount typed. In bowl mode this is bowls x grams per bowl for
-    // this food (0 if the food has no bowl size).
+    // Grams for the amount typed, in the chosen unit (0 if the food has no density
+    // and the unit is a volume).
     float gramsEntered() const {
         const float a = amountValue();
-        if (unit_ == 0) return a;
         if (chosen_ < 0) return 0.0f;
-        const float perBowl = bowlGrams(kFoods[chosen_], kBowls[unit_ - 1].ml);
-        return perBowl > 0 ? a * perBowl : 0.0f;
+        const float per = gramsPerUnit(kFoods[chosen_], unit_);
+        return per > 0 ? a * per : 0.0f;
     }
 
     void appendAmountKey(const std::string& s) {
@@ -747,48 +770,46 @@ private:
             textIn("Estimated from USDA ingredients", f_.small, kMuted, Rect{16, 112, W - 32, 20}, Align::Center);
         }
 
-        // Amount being typed, in grams or bowls
-        const std::string unitWord = unit_ == 0 ? " g" : (amount == 1.0f ? " bowl" : " bowls");
+        // Amount being typed, in the chosen unit
+        const MeasureUnit& unit = kUnits[unit_];
+        const std::string unitWord = std::string(" ") + (amount == 1.0f ? unit.one : unit.many);
         textIn((amount_.empty() ? std::string("0") : amount_) + unitWord, f_.big, kInk,
-               Rect{0, 134, W, 60}, Align::Center);
+               Rect{0, 130, W, 56}, Align::Center);
 
         std::string caption;
-        const float medium = bowlGrams(food, kBowls[1].ml);
+        const float medium = gramsPerUnit(food, 6);
         if (unit_ > 0) {
-            const BowlSize& b = kBowls[unit_ - 1];
-            caption = amountText(g, "g") + "  ·  " + b.label + " bowl (" +
-                      std::to_string(static_cast<int>(b.ml)) + " ml)";
+            caption = amountText(g, "g");
+            if (unit.ml > 0 && unit_ != 9) caption += "  ·  " + std::to_string(static_cast<int>(unit.ml)) + " ml each";
         } else if (medium > 0 && g > 0) {
             char buf[64];
-            std::snprintf(buf, sizeof buf, "about %.1f medium bowl (200 ml)", g / medium);
+            std::snprintf(buf, sizeof buf, "about %.1f medium bowl", g / medium);
             caption = buf;
         } else if (medium <= 0) {
-            caption = "No bowl size for this food";
+            caption = "Only weight is known for this food";
         }
-        textIn(caption, f_.small, kMuted, Rect{0, 194, W, 22}, Align::Center);
+        textIn(caption, f_.small, kMuted, Rect{0, 188, W, 22}, Align::Center);
 
-        // Unit selector: grams or a bowl size
-        const char* unitLabels[4] = {"Grams", "Small", "Medium", "Large"};
-        for (int i = 0; i < 4; ++i) {
-            const Rect r{16 + i * 94, 222, 86, 40};
-            const bool available = i == 0 || bowlGrams(food, kBowls[i - 1].ml) > 0;
+        // Unit selector: two rows of five. Volume units are greyed out when unavailable.
+        for (int i = 0; i < kUnitCount; ++i) {
+            const Rect r{16 + (i % 5) * 74, 218 + (i / 5) * 40, 68, 34};
+            const bool available = gramsPerUnit(food, i) > 0;
             if (i == unit_) {
                 roundRect(r, 12, kInk);
-                textIn(unitLabels[i], f_.small, kWhite, r, Align::Center);
+                textIn(kUnits[i].label, f_.small, kWhite, r, Align::Center);
             } else {
                 outlined(r, 12, kLine);
-                textIn(unitLabels[i], f_.small, available ? kInk : kLine, r, Align::Center);
+                textIn(kUnits[i].label, f_.small, available ? kInk : kLine, r, Align::Center);
             }
             if (available) button(r, [this, i] { setUnit(i); });
         }
 
         // Quick amounts
-        const char* quickGrams[] = {"50", "100", "150", "200"};
-        const char* quickBowls[] = {"0.5", "1", "1.5", "2"};
+        const char* const* quick = quickAmounts(unit_);
         for (int i = 0; i < 4; ++i) {
-            const Rect r{16 + i * 94, 274, 86, 40};
+            const Rect r{16 + i * 94, 304, 86, 36};
             outlined(r, 12, kLine);
-            const std::string value = unit_ == 0 ? quickGrams[i] : quickBowls[i];
+            const std::string value = quick[i];
             textIn(value, f_.small, kInk, r, Align::Center);
             button(r, [this, value] { amount_ = value; freshAmount_ = true; });
         }
@@ -802,7 +823,7 @@ private:
         };
         for (int row = 0; row < 4; ++row) {
             for (int col = 0; col < 3; ++col) {
-                const Rect r{16 + col * 125, 332 + row * 56, 117, 52};
+                const Rect r{16 + col * 125, 352 + row * 54, 117, 48};
                 const std::string key = keys[row][col];
                 outlined(r, 12, kLine);
                 textIn(key, f_.body, kInk, r, Align::Center);
@@ -820,14 +841,14 @@ private:
         // Result for this amount
         const float kcal = food.per100g[kcalIdx_] * g / 100.0f;
         textIn(std::to_string(static_cast<int>(std::lround(kcal))) + " kcal", f_.title, kInk,
-               Rect{0, 568, W, 40}, Align::Center);
+               Rect{0, 578, W, 40}, Align::Center);
         const auto macro = [&](int idx) {
             if (idx < 0 || food.per100g[idx] < 0) return std::string("-");
             return amountText(food.per100g[idx] * g / 100.0f, "g");
         };
         const std::string macros =
             "Protein " + macro(protIdx_) + "   Carbs " + macro(carbIdx_) + "   Fat " + macro(fatIdx_);
-        textIn(macros, f_.small, kMuted, Rect{0, 612, W, 24}, Align::Center);
+        textIn(macros, f_.small, kMuted, Rect{0, 622, W, 24}, Align::Center);
 
         secondary(Rect{16, kBtnY, 128, kBtnH}, "Cancel", [this] { navigateBack(); });
         if (g > 0) primary(Rect{152, kBtnY, 232, kBtnH}, "Add to diary", [this] { addChosen(); });
@@ -915,8 +936,8 @@ private:
     int region_ = 0;                // 0 = all, otherwise an index into kRegions
     std::vector<std::size_t> results_;
     int chosen_ = -1;               // index into kFoods, -1 = picking
-    std::string amount_ = "100";    // typed number: grams, or bowls when unit_ > 0
-    int unit_ = 0;                  // 0 = grams, 1 = small, 2 = medium, 3 = large bowl
+    std::string amount_ = "100";    // typed number, in the unit below
+    int unit_ = 0;                  // index into kUnits (0 = grams)
     bool freshAmount_ = true;       // next digit replaces the amount
 };
 
@@ -952,13 +973,13 @@ int main(int, char**) {
     SDL_RenderSetLogicalSize(ren, kLogicalW, kLogicalH);
 
     Fonts fonts;
-    fonts.title = openFont(22, scale, true);
-    fonts.body = openFont(18, scale, false);
-    fonts.bodyB = openFont(18, scale, true);
-    fonts.small = openFont(14, scale, false);
-    fonts.smallB = openFont(14, scale, true);
-    fonts.big = openFont(34, scale, true);
-    fonts.huge = openFont(48, scale, true);
+    fonts.title = openFont(22, scale, FontKind::Serif);
+    fonts.body = openFont(18, scale, FontKind::Sans);
+    fonts.bodyB = openFont(18, scale, FontKind::SansBold);
+    fonts.small = openFont(14, scale, FontKind::Sans);
+    fonts.smallB = openFont(14, scale, FontKind::SansBold);
+    fonts.big = openFont(34, scale, FontKind::Serif);
+    fonts.huge = openFont(48, scale, FontKind::Serif);
     if (!fonts.title || !fonts.body || !fonts.bodyB || !fonts.small || !fonts.smallB || !fonts.big || !fonts.huge) {
         SDL_Log("No font found. Put a .ttf file named font.ttf next to the app. %s", TTF_GetError());
         return 1;

@@ -77,6 +77,11 @@ int main() {
     CHECK(dal != nullptr && bowlGrams(*dal, 200.0f) > 190.0f && bowlGrams(*dal, 200.0f) < 215.0f);
     const FoodRecord* roti = byName("Roti / chapati");
     CHECK(roti != nullptr && bowlGrams(*roti, 200.0f) < 0);   // not measured in bowls
+    CHECK(kUnitCount == 10 && gramsPerUnit(*rice, 0) == 1.0f);
+    CHECK(gramsPerUnit(*rice, 1) > 28.0f && gramsPerUnit(*rice, 1) < 29.0f);        // ounce
+    CHECK(gramsPerUnit(*rice, 4) > gramsPerUnit(*rice, 3) * 10.0f);                 // cup > tbsp
+    CHECK(gramsPerUnit(*rice, 6) == bowlGrams(*rice, 200.0f));                      // medium bowl
+    CHECK(gramsPerUnit(*roti, 4) < 0 && gramsPerUnit(*roti, 1) > 0);                // roti: weight only
     CHECK(kBowlCount == 3 && kBowls[0].ml == 155.0f && kBowls[1].ml == 200.0f && kBowls[2].ml == 360.0f);
 
     // --- Diary totals scale by grams / 100 ---

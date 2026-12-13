@@ -46,3 +46,6 @@ The app looks for a system font (Roboto or Noto on Android). If none is found, p
 - The calorie goal is 2000 kcal by default. It is stored in `diary.txt` as the `G` line, so it can be edited there until a settings screen is added.
 
 - Recipe notes: methi leaves are approximated with spinach, urad dal with moong dal, rohu/pomfret with tilapia, and paneer with mozzarella. All such dishes are marked "estimate" in the app.
+
+Fonts: Inter and Source Serif 4 (both SIL Open Font License) are downloaded by the build workflow and bundled in the APK. If a download fails, the app falls back to the phone's system font.
+Measuring units: grams, ounces, teaspoon, tablespoon, cup, small/medium/large bowl, glass and ml. Volume units need a food density and are greyed out when it is unknown.

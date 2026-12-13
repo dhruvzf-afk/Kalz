@@ -67,6 +67,31 @@ constexpr int kBowlCount = 3;
 // Grams in one bowl of this food (density x bowl volume), or -1 if the density is unknown.
 float bowlGrams(const FoodRecord& food, float bowlMl);
 
+// Ways to measure an amount. Volume units need a food density (gramsPerMl).
+struct MeasureUnit {
+    const char* label;     // button text
+    const char* one;       // word after "1"
+    const char* many;      // word after other amounts
+    float ml;              // volume of one unit (0 if it is a weight)
+    float grams;           // weight of one unit (0 if it is a volume)
+};
+constexpr MeasureUnit kUnits[] = {
+    {"g",      "g",      "g",       0.0f,   1.0f},
+    {"oz",     "oz",     "oz",      0.0f,   28.35f},
+    {"tsp",    "tsp",    "tsp",     5.0f,   0.0f},
+    {"tbsp",   "tbsp",   "tbsp",    15.0f,  0.0f},
+    {"cup",    "cup",    "cups",    240.0f, 0.0f},
+    {"S bowl", "small bowl",  "small bowls",  155.0f, 0.0f},
+    {"M bowl", "medium bowl", "medium bowls", 200.0f, 0.0f},
+    {"L bowl", "large bowl",  "large bowls",  360.0f, 0.0f},
+    {"glass",  "glass",  "glasses", 250.0f, 0.0f},
+    {"ml",     "ml",     "ml",      1.0f,   0.0f},
+};
+constexpr int kUnitCount = 10;
+
+// Grams in one unit of this food, or -1 if the food has no known density.
+float gramsPerUnit(const FoodRecord& food, int unit);
+
 // Today's date as "YYYY-MM-DD" in the device's local time
 std::string todayString();
 

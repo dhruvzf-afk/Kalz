@@ -29,6 +29,23 @@ jobs:
           tar xzf sdl2.tar.gz
           tar xzf ttf.tar.gz
 
+      - name: Download fonts (Inter and Source Serif, both SIL Open Font License)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fonts_dl
+          cd fonts_dl
+          fetch() {  # repo, zip pattern, file pattern, output name
+            mkdir -p "z_$4" && gh release download -R "$1" --pattern "$2" -D "z_$4" || { echo "could not download $1"; return 0; }
+            for z in z_$4/*.zip; do unzip -q -o "$z" -d "x_$4" || true; done
+            f=$(find "x_$4" -iname "$3" | head -1)
+            if [ -n "$f" ]; then cp "$f" "$4"; echo "font $4 <- $f"; else echo "font $4 not found, the app will use the system font"; fi
+          }
+          fetch rsms/inter 'Inter-*.zip' 'Inter-Regular.[ot]tf' sans.ttf
+          fetch rsms/inter 'Inter-*.zip' 'Inter-SemiBold.[ot]tf' sans_bold.ttf
+          fetch adobe-fonts/source-serif '*.zip' 'SourceSerif4-Semibold.[ot]tf' serif.ttf
+          ls -la
+
       - name: Assemble the Android project
         run: |
           set -euo pipefail
@@ -50,6 +67,10 @@ jobs:
           cp android/Android.mk "$JNI/src/Android.mk"
           cp android/Application.mk "$JNI/Application.mk"
           rm -f "$JNI/src/CMakeLists.txt"
+
+          # Fonts go into the app's assets
+          mkdir -p "$OUT/app/src/main/assets/fonts"
+          cp fonts_dl/sans.ttf fonts_dl/sans_bold.ttf fonts_dl/serif.ttf "$OUT/app/src/main/assets/fonts/" 2>/dev/null || true
 
           # App name, package id, portrait, supported phones
           sed -i 's/>Game</>Kalz</' "$OUT/app/src/main/res/values/strings.xml"
