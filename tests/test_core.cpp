@@ -77,7 +77,13 @@ int main() {
     CHECK(dal != nullptr && bowlGrams(*dal, 200.0f) > 190.0f && bowlGrams(*dal, 200.0f) < 215.0f);
     const FoodRecord* roti = byName("Roti / chapati");
     CHECK(roti != nullptr && bowlGrams(*roti, 200.0f) < 0);   // not measured in bowls
-    CHECK(kUnitCount == 10 && gramsPerUnit(*rice, 0) == 1.0f);
+    const FoodRecord* egg = Tracker::findFood("Egg (anda), boiled");
+    CHECK(egg != nullptr && gramsPerUnit(*egg, kServingUnit) == 50.0f && std::string(egg->servingName) == "egg");
+    CHECK(gramsPerUnit(*rice, kServingUnit) < 0);
+    CHECK(Tracker::findFood("Chicken shawarma wrap (1 wrap)") != nullptr);
+    CHECK(Tracker::findFood("Avvatar Absolute Whey powder") != nullptr);
+    CHECK(!Tracker::search("shawarma").empty() && !Tracker::search("omelette").empty());
+    CHECK(kUnitCount == 11 && gramsPerUnit(*rice, 0) == 1.0f);
     CHECK(gramsPerUnit(*rice, 1) > 28.0f && gramsPerUnit(*rice, 1) < 29.0f);        // ounce
     CHECK(gramsPerUnit(*rice, 4) > gramsPerUnit(*rice, 3) * 10.0f);                 // cup > tbsp
     CHECK(gramsPerUnit(*rice, 6) == bowlGrams(*rice, 200.0f));                      // medium bowl

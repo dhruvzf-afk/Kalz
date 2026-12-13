@@ -18,7 +18,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <cstdint>
 #include <functional>
+#include <unordered_map>
 #include <string>
 #include <utility>
 #include <vector>
@@ -35,12 +37,16 @@ constexpr float kPi = 3.14159265f;
 
 struct Color { Uint8 r, g, b; };
 
-// Plain white, black and grey
-constexpr Color kBg    {255, 255, 255};
-constexpr Color kInk   { 17,  17,  17};
-constexpr Color kMuted {125, 125, 125};
-constexpr Color kLine  {226, 226, 226};
-constexpr Color kWhite {255, 255, 255};
+// Warm paper, soft black, one terracotta accent
+constexpr Color kBg         {250, 247, 242};
+constexpr Color kInk        { 33,  29,  25};
+constexpr Color kMuted      {143, 134, 122};
+constexpr Color kLine       {232, 226, 216};
+constexpr Color kAccent     {201, 100,  66};
+constexpr Color kWarn       {160,  52,  44};
+constexpr Color kWhite      {255, 252, 248};
+constexpr Color kCarb       { 96,  86,  74};
+constexpr Color kFatColor   {214, 196, 168};
 
 struct Rect {
     int x, y, w, h;
@@ -59,12 +65,13 @@ struct Fonts {
     TTF_Font* small = nullptr;    // 14
     TTF_Font* smallB = nullptr;   // bold 14
     TTF_Font* big = nullptr;      // bold 34
-    TTF_Font* huge = nullptr;     // bold 48
+    TTF_Font* huge = nullptr;     // serif 56
 };
 
 struct Button {
     Rect r;
     std::function<void()> onTap;
+    int radius;     // corner radius of the pressed highlight
 };
 
 // Daily reference values (FDA, 2,000 kcal diet), in the units of kNutrients.
@@ -134,6 +141,10 @@ void popUtf8(std::string& s) {
 
 class App {
 public:
+    ~App() { clearTextCache(); }
+    App(const App&) = delete;
+    App& operator=(const App&) = delete;
+
     App(SDL_Renderer* ren, Fonts fonts, float scale, std::string savePath)
         : ren_(ren), f_(fonts), scale_(scale), path_(std::move(savePath)) {
         tracker_.load(path_);
@@ -163,6 +174,16 @@ public:
             case Screen::Nutrients: drawNutrients(); break;
         }
         clearClip();
+
+        // Pressed feedback: a soft tint over the button under the finger
+        if (pressed_ && !dragging_) {
+            for (auto it = buttons_.rbegin(); it != buttons_.rend(); ++it) {
+                if (it->r.has(pressX_, pressY_)) {
+                    roundRect(it->r, it->radius, kInk, 22);
+                    break;
+                }
+            }
+        }
     }
 
     // ---------- Input ----------
@@ -170,6 +191,9 @@ public:
     void pointerDown(int px, int py) {
         pressed_ = true;
         dragging_ = false;
+        flingV_ = 0.0f;
+        lastMoveY_ = py;
+        lastMoveT_ = SDL_GetTicks();
         pressX_ = px;
         pressY_ = py;
         pressScroll_ = scroll_;
@@ -187,12 +211,26 @@ public:
             chipScroll_ = std::max(0, std::min(pressChipScroll_ - dx, maxChipScroll_));
         } else if (dragging_ && pressInList_) {
             scroll_ = clampScroll(pressScroll_ - dy);
+            // Track finger speed (px per ms) so the list keeps gliding after release
+            const Uint32 now = SDL_GetTicks();
+            if (now > lastMoveT_) {
+                const float v = static_cast<float>(py - lastMoveY_) / static_cast<float>(now - lastMoveT_);
+                flingV_ = 0.6f * flingV_ + 0.4f * v;
+            }
+            lastMoveY_ = py;
+            lastMoveT_ = now;
         }
     }
 
     void pointerUp(int px, int py) {
         const bool wasTap = pressed_ && !dragging_;
+        const bool wasListDrag = pressed_ && dragging_ && pressInList_;
         pressed_ = false;
+        if (wasListDrag) {
+            // A pause before letting go means no fling
+            if (SDL_GetTicks() - lastMoveT_ > 80) flingV_ = 0.0f;
+            return;
+        }
         if (!wasTap) return;
         // Later-drawn buttons are on top, so search from the end
         for (auto it = buttons_.rbegin(); it != buttons_.rend(); ++it) {
@@ -201,6 +239,20 @@ public:
                 break;
             }
         }
+    }
+
+    // True while the list is still gliding after a flick
+    bool animating() const { return std::abs(flingV_) > 0.03f; }
+
+    void tick() {
+        const Uint32 now = SDL_GetTicks();
+        const float dt = static_cast<float>(std::min<Uint32>(now - lastTick_, 50));
+        lastTick_ = now;
+        if (pressed_ || !animating()) { if (!pressed_) flingV_ = 0.0f; return; }
+        const int before = scroll_;
+        scroll_ = clampScroll(scroll_ - static_cast<int>(std::lround(flingV_ * dt)));
+        if (scroll_ == before) flingV_ = 0.0f;
+        flingV_ *= std::exp(-dt / 320.0f);
     }
 
     void wheel(int dy) {
@@ -295,8 +347,10 @@ private:
 
     void chooseFood(std::size_t foodIndex) {
         chosen_ = static_cast<int>(foodIndex);
-        unit_ = 0;
-        amount_ = "100";
+        // Foods with a serving (an egg, a scoop, a roll) start in that unit
+        unit_ = kFoods[foodIndex].servingG > 0 ? kServingUnit : 0;
+        amount_ = unit_ == 0 ? "100" : "1";
+        chipScroll_ = 0;
         freshAmount_ = true;
         scroll_ = 0;
     }
@@ -317,11 +371,13 @@ private:
         static const char* const kTbsp[] = {"0.5", "1", "2", "4"};
         static const char* const kBig[] = {"0.5", "1", "1.5", "2"};
         static const char* const kMl[] = {"100", "200", "250", "500"};
+        static const char* const kServings[] = {"0.5", "1", "2", "3"};
+        if (unit == kServingUnit) return kServings;
         if (unit == 0) return kGrams;
         if (unit == 1) return kOunces;
         if (unit == 2) return kSpoons;
         if (unit == 3) return kTbsp;
-        if (unit == 9) return kMl;
+        if (unit == kMlUnit) return kMl;
         return kBig;
     }
 
@@ -404,11 +460,11 @@ private:
 
     void clearClip() { SDL_RenderSetClipRect(ren_, nullptr); }
 
-    static SDL_Vertex vertex(float x, float y, Color c) {
+    static SDL_Vertex vertex(float x, float y, Color c, Uint8 alpha = 255) {
         SDL_Vertex v;
         v.position.x = x;
         v.position.y = y;
-        v.color = SDL_Color{c.r, c.g, c.b, 255};
+        v.color = SDL_Color{c.r, c.g, c.b, alpha};
         v.tex_coord.x = 0;
         v.tex_coord.y = 0;
         return v;
@@ -428,13 +484,18 @@ private:
                            static_cast<int>(idx.size()));
     }
 
-    void roundRect(Rect r, int radius, Color c) {
+    void roundRect(Rect r, int radius, Color c, Uint8 alpha = 255) {
         radius = std::max(0, std::min(radius, std::min(r.w, r.h) / 2));
-        if (radius == 0) { fill(r, c); return; }
+        if (radius == 0) {
+            setColor(c, alpha);
+            SDL_Rect q{r.x, r.y, r.w, r.h};
+            SDL_RenderFillRect(ren_, &q);
+            return;
+        }
         const int seg = 7;
         std::vector<SDL_Vertex> v;
         v.reserve(4 * (seg + 1) + 1);
-        v.push_back(vertex(r.x + r.w / 2.0f, r.y + r.h / 2.0f, c));
+        v.push_back(vertex(r.x + r.w / 2.0f, r.y + r.h / 2.0f, c, alpha));
         const float cx[4] = {r.x + radius * 1.0f, r.x + r.w - radius * 1.0f,
                              r.x + r.w - radius * 1.0f, r.x + radius * 1.0f};
         const float cy[4] = {r.y + radius * 1.0f, r.y + radius * 1.0f,
@@ -443,7 +504,7 @@ private:
         for (int corner = 0; corner < 4; ++corner) {
             for (int i = 0; i <= seg; ++i) {
                 const float a = (start[corner] + 90.0f * i / seg) * kPi / 180.0f;
-                v.push_back(vertex(cx[corner] + radius * std::cos(a), cy[corner] + radius * std::sin(a), c));
+                v.push_back(vertex(cx[corner] + radius * std::cos(a), cy[corner] + radius * std::sin(a), c, alpha));
             }
         }
         v.push_back(v[1]);   // close the fan
@@ -530,22 +591,37 @@ private:
         return static_cast<int>(TTF_FontHeight(f) / scale_);
     }
 
-    // Draw text with its top-left (or top-center / top-right) at (x, y)
+    // Draw text with its top-left (or top-center / top-right) at (x, y).
+    // Rendered text is cached, which is what keeps scrolling smooth.
     void text(const std::string& s, TTF_Font* f, Color c, int x, int y, Align a = Align::Left) {
         if (s.empty()) return;
-        SDL_Surface* surf = TTF_RenderUTF8_Blended(f, s.c_str(), SDL_Color{c.r, c.g, c.b, 255});
-        if (!surf) return;
-        SDL_Texture* tex = SDL_CreateTextureFromSurface(ren_, surf);
-        const int w = static_cast<int>(surf->w / scale_);
-        const int h = static_cast<int>(surf->h / scale_);
-        SDL_FreeSurface(surf);
-        if (!tex) return;
+        char head[48];
+        std::snprintf(head, sizeof head, "%llx|%02x%02x%02x|",
+                      static_cast<unsigned long long>(reinterpret_cast<std::uintptr_t>(f)), c.r, c.g, c.b);
+        const std::string key = std::string(head) + s;
+
+        auto it = textCache_.find(key);
+        if (it == textCache_.end()) {
+            if (textCache_.size() > 700) clearTextCache();
+            SDL_Surface* surf = TTF_RenderUTF8_Blended(f, s.c_str(), SDL_Color{c.r, c.g, c.b, 255});
+            if (!surf) return;
+            SDL_Texture* tex = SDL_CreateTextureFromSurface(ren_, surf);
+            CachedText entry{tex, static_cast<int>(surf->w / scale_), static_cast<int>(surf->h / scale_)};
+            SDL_FreeSurface(surf);
+            if (!tex) return;
+            it = textCache_.emplace(key, entry).first;
+        }
+        const CachedText& t = it->second;
         int left = x;
-        if (a == Align::Center) left = x - w / 2;
-        else if (a == Align::Right) left = x - w;
-        SDL_Rect dst{left, y, w, h};
-        SDL_RenderCopy(ren_, tex, nullptr, &dst);
-        SDL_DestroyTexture(tex);
+        if (a == Align::Center) left = x - t.w / 2;
+        else if (a == Align::Right) left = x - t.w;
+        SDL_Rect dst{left, y, t.w, t.h};
+        SDL_RenderCopy(ren_, t.tex, nullptr, &dst);
+    }
+
+    void clearTextCache() {
+        for (auto& kv : textCache_) SDL_DestroyTexture(kv.second.tex);
+        textCache_.clear();
     }
 
     // Draw text vertically centered inside a box
@@ -570,46 +646,46 @@ private:
 
     // ---------- Widgets ----------
 
-    void button(Rect r, std::function<void()> fn) {
-        buttons_.push_back(Button{r, std::move(fn)});
+    void button(Rect r, std::function<void()> fn, int radius = 0) {
+        buttons_.push_back(Button{r, std::move(fn), radius});
     }
 
     // Tap target for a list row, limited to the visible part of the list
     void rowButton(int rowTop, int rowH, std::function<void()> fn) {
         const int top = std::max(rowTop, listRect_.y);
         const int bottom = std::min(rowTop + rowH, listRect_.y + listRect_.h);
-        if (bottom > top) button(Rect{listRect_.x, top, listRect_.w, bottom - top}, std::move(fn));
+        if (bottom > top) button(Rect{listRect_.x + 8, top, listRect_.w - 16, bottom - top - 2}, std::move(fn), 10);
     }
 
     void primary(Rect r, const std::string& label, std::function<void()> fn) {
-        roundRect(r, 14, kInk);
+        roundRect(r, r.h / 2, kAccent);
         textIn(label, f_.bodyB, kWhite, r, Align::Center);
-        button(r, std::move(fn));
-    }
-
-    // Outline box: grey border, white inside
-    void outlined(Rect r, int radius, Color border) {
-        roundRect(r, radius, border);
-        roundRect(Rect{r.x + 1, r.y + 1, r.w - 2, r.h - 2}, std::max(0, radius - 1), kBg);
-    }
-
-    void secondary(Rect r, const std::string& label, std::function<void()> fn) {
-        outlined(r, 14, kLine);
-        textIn(label, f_.bodyB, kInk, r, Align::Center);
-        button(r, std::move(fn));
+        button(r, std::move(fn), r.h / 2);
     }
 
     void disabledButton(Rect r, const std::string& label) {
-        roundRect(r, 14, kLine);
+        roundRect(r, r.h / 2, kLine);
         textIn(label, f_.bodyB, kMuted, r, Align::Center);
+    }
+
+    // Small outlined pill
+    void pill(Rect r, const std::string& label, bool selected, bool enabled, std::function<void()> fn) {
+        if (selected) {
+            roundRect(r, r.h / 2, kAccent);
+            textIn(label, f_.smallB, kWhite, r, Align::Center);
+        } else {
+            roundRect(r, r.h / 2, kLine);
+            roundRect(Rect{r.x + 1, r.y + 1, r.w - 2, r.h - 2}, r.h / 2 - 1, kBg);
+            textIn(label, f_.small, enabled ? kInk : kLine, r, Align::Center);
+        }
+        if (enabled) button(r, std::move(fn), r.h / 2);
     }
 
     void hline(int x1, int x2, int y, Color c) { fill(Rect{x1, y, x2 - x1, 1}, c); }
 
     void header(const std::string& title) {
-        const Rect back{8, 22, 56, 56};
-        chevron(36, 50, true, kInk);
-        button(back, [this] { navigateBack(); });
+        chevron(34, 50, true, kInk);
+        button(Rect{4, 20, 60, 60}, [this] { navigateBack(); }, 30);
         textIn(title, f_.title, kInk, Rect{60, 22, kLogicalW - 120, 56}, Align::Center);
     }
 
@@ -625,6 +701,60 @@ private:
         return idx < 0 ? 0.0f : t.amount[static_cast<std::size_t>(idx)];
     }
 
+    // A big serif number with a small muted unit after it, centered or left aligned
+    void bigNumber(const std::string& number, const std::string& unitText, TTF_Font* numFont, int x, int y,
+                   bool centerInWidth, int width) {
+        const int nw = textWidth(number, numFont);
+        const int uw = unitText.empty() ? 0 : textWidth(unitText, f_.body) + 8;
+        const int left = centerInWidth ? x + (width - nw - uw) / 2 : x;
+        text(number, numFont, kInk, left, y);
+        if (!unitText.empty()) {
+            const int baseline = y + lineHeight(numFont) - lineHeight(f_.body) - 10;
+            text(unitText, f_.body, kMuted, left + nw + 8, baseline);
+        }
+    }
+
+    // Coloured dot with a label and value, used for protein / carbs / fat
+    void legend(int x, int y, const std::string& label, const std::string& value, Color c) {
+        circle(x + 4.0f, y + 10.0f, 4.0f, c);
+        text(label, f_.small, kMuted, x + 14, y);
+        text(value, f_.bodyB, kInk, x + 14, y + 18);
+    }
+
+    // Three-part bar showing protein, carbs and fat by calories
+    void macroBar(Rect r, float proteinKcal, float carbKcal, float fatKcal) {
+        const float total = proteinKcal + carbKcal + fatKcal;
+        roundRect(r, r.h / 2, kLine);
+        if (total <= 0) return;
+        const int wFat = r.w;
+        const int wCarb = static_cast<int>(r.w * (proteinKcal + carbKcal) / total);
+        const int wPro = static_cast<int>(r.w * proteinKcal / total);
+        if (fatKcal > 0) roundRect(Rect{r.x, r.y, std::max(wFat, r.h), r.h}, r.h / 2, kFatColor);
+        if (carbKcal > 0) roundRect(Rect{r.x, r.y, std::max(wCarb, r.h), r.h}, r.h / 2, kCarb);
+        if (proteinKcal > 0) roundRect(Rect{r.x, r.y, std::max(wPro, r.h), r.h}, r.h / 2, kAccent);
+        // thin paper-coloured gaps between the parts
+        if (proteinKcal > 0 && carbKcal + fatKcal > 0) fill(Rect{r.x + wPro - 1, r.y, 2, r.h}, kBg);
+        if (carbKcal > 0 && fatKcal > 0) fill(Rect{r.x + wCarb - 1, r.y, 2, r.h}, kBg);
+    }
+
+    std::string pluralize(const std::string& word, bool plural) const {
+        if (!plural || word.empty() || std::isdigit(static_cast<unsigned char>(word[0]))) return word;
+        const char last = word.back();
+        if (last == 's' || (word.size() > 1 && word.substr(word.size() - 2) == "ch") ||
+            (word.size() > 1 && word.substr(word.size() - 2) == "sh")) return word + "es";
+        return word + "s";
+    }
+
+    // Button label and the word after the number, for a unit and the chosen food
+    std::string unitLabel(const FoodRecord& food, int unit) const {
+        return unit == kServingUnit ? std::string(food.servingName) : std::string(kUnits[unit].label);
+    }
+
+    std::string unitWord(const FoodRecord& food, int unit, bool plural) const {
+        if (unit == kServingUnit) return pluralize(food.servingName, plural);
+        return plural ? kUnits[unit].many : kUnits[unit].one;
+    }
+
     // ---------- Diary screen ----------
 
     void drawDiary() {
@@ -632,33 +762,46 @@ private:
         const bool isToday = viewDate_ == todayString();
 
         // Header: date with previous / next arrows
-        chevron(36, 50, true, kInk);
-        button(Rect{8, 22, 56, 56}, [this] { shiftView(-1); });
-        chevron(W - 36, 50, false, isToday ? kLine : kInk);
-        if (!isToday) button(Rect{W - 64, 22, 56, 56}, [this] { shiftView(1); });
+        chevron(34, 50, true, kInk);
+        button(Rect{4, 20, 60, 60}, [this] { shiftView(-1); }, 30);
+        chevron(W - 34, 50, false, isToday ? kLine : kInk);
+        if (!isToday) button(Rect{W - 64, 20, 60, 60}, [this] { shiftView(1); }, 30);
         textIn(isToday ? "Today" : viewDate_, f_.title, kInk, Rect{60, 22, W - 120, 56}, Align::Center);
 
-        // Calories
+        // Calories: one big number, a hairline of progress, what is left
         const DayTotals totals = tracker_.totalsForDate(viewDate_);
         const float kcal = amountAt(totals, kcalIdx_);
         const int goal = static_cast<int>(tracker_.calorieGoal);
-        text(std::to_string(static_cast<int>(std::lround(kcal))), f_.big, kInk, 24, 92);
-        text("kcal of " + std::to_string(goal) + " goal", f_.small, kMuted, 24, 140);
+        const bool over = goal > 0 && kcal > goal;
+        bigNumber(std::to_string(static_cast<int>(std::lround(kcal))), "/ " + std::to_string(goal) + " kcal",
+                  f_.huge, 24, 80, false, 0);
 
         const float ratio = goal > 0 ? std::min(1.0f, kcal / goal) : 0.0f;
-        bar(Rect{24, 170, W - 48, 4}, ratio, kInk);
+        const Rect track{24, 160, W - 48, 4};
+        roundRect(track, 2, kLine);
+        if (ratio > 0) roundRect(Rect{track.x, track.y, std::max(4, static_cast<int>(track.w * ratio)), track.h}, 2,
+                                 over ? kWarn : kAccent);
+        const int left = static_cast<int>(std::lround(std::abs(goal - kcal)));
+        text(std::to_string(left) + (over ? " kcal over your goal" : " kcal left"), f_.small,
+             over ? kWarn : kMuted, 24, 172);
 
         // Macros
-        const std::string macros =
-            "Protein " + amountText(amountAt(totals, protIdx_), "g") + "   " +
-            "Carbs " + amountText(amountAt(totals, carbIdx_), "g") + "   " +
-            "Fat " + amountText(amountAt(totals, fatIdx_), "g");
-        text(macros, f_.small, kMuted, 24, 190);
-        hline(24, W - 24, 218, kLine);
+        const float pro = amountAt(totals, protIdx_);
+        const float carb = amountAt(totals, carbIdx_);
+        const float fat = amountAt(totals, fatIdx_);
+        macroBar(Rect{24, 212, W - 48, 8}, pro * 4, carb * 4, fat * 9);
+        legend(24, 232, "Protein", amountText(pro, "g"), kAccent);
+        legend(144, 232, "Carbs", amountText(carb, "g"), kCarb);
+        legend(264, 232, "Fat", amountText(fat, "g"), kFatColor);
+
+        // Tap the summary to see every nutrient
+        text("All nutrients  >", f_.smallB, kAccent, W - 24, 272, Align::Right);
+        button(Rect{0, 196, W, 100}, [this] { openNutrients(); }, 0);
+        hline(24, W - 24, 304, kLine);
 
         // Entries for the day
-        const int listTop = 224;
-        const int listBottom = kBtnY - 12;
+        const int listTop = 308;
+        const int listBottom = kBtnY - 10;
         const int rowH = 66;
         listRect_ = Rect{0, listTop, W, listBottom - listTop};
 
@@ -668,7 +811,8 @@ private:
 
         setClip(listRect_);
         if (idxs.empty()) {
-            textIn("Nothing logged yet", f_.small, kMuted, listRect_, Align::Center);
+            textIn("Nothing logged yet", f_.title, kMuted, Rect{0, listTop + 30, W, 40}, Align::Center);
+            textIn("Add your first meal below", f_.small, kMuted, Rect{0, listTop + 70, W, 24}, Align::Center);
         }
         for (std::size_t n = 0; n < idxs.size(); ++n) {
             const int entryIndex = static_cast<int>(idxs[n]);
@@ -677,23 +821,24 @@ private:
             const int rowTop = listTop + static_cast<int>(n) * rowH - scroll_;
             if (rowTop + rowH <= listTop || rowTop >= listBottom) continue;
 
-            text(fit(e.food, f_.body, W - 48), f_.body, kInk, 24, rowTop + 12);
+            text(fit(e.food, f_.body, W - 130), f_.body, kInk, 24, rowTop + 10);
             if (pendingDelete_ == entryIndex) {
-                text("Tap again to remove", f_.small, kMuted, 24, rowTop + 38);
+                text("Tap again to remove", f_.small, kWarn, 24, rowTop + 36);
             } else {
-                const float entryKcal = food ? food->per100g[kcalIdx_] * e.grams / 100.0f : 0.0f;
-                text(amountText(e.grams, "g") + "  ·  " +
-                         std::to_string(static_cast<int>(std::lround(entryKcal))) + " kcal",
-                     f_.small, kMuted, 24, rowTop + 38);
+                text(amountText(e.grams, "g"), f_.small, kMuted, 24, rowTop + 36);
             }
+            const float entryKcal = food ? food->per100g[kcalIdx_] * e.grams / 100.0f : 0.0f;
+            text(std::to_string(static_cast<int>(std::lround(entryKcal))), f_.title, kInk, W - 24, rowTop + 8, Align::Right);
+            text("kcal", f_.small, kMuted, W - 24, rowTop + 36, Align::Right);
             hline(24, W - 24, rowTop + rowH - 1, kLine);
             rowButton(rowTop, rowH, [this, entryIndex] { onEntryTap(entryIndex); });
         }
         clearClip();
 
-        // Bottom buttons
-        primary(Rect{16, kBtnY, 232, kBtnH}, "Add food", [this] { openSearch(); });
-        secondary(Rect{256, kBtnY, 128, kBtnH}, "Nutrients", [this] { openNutrients(); });
+        // Floating add button
+        const Rect add{20, kBtnY, W - 40, kBtnH};
+        primary(add, "Add food", [this] { openSearch(); });
+        plusIcon(add.x + add.w / 2.0f - 62, add.y + add.h / 2.0f, 7, kWhite);
     }
 
     // ---------- Add food screen ----------
@@ -707,39 +852,42 @@ private:
     void drawSearchPick() {
         const int W = kLogicalW;
 
-        Rect box{16, 88, W - 32, 52};
-        outlined(box, 14, kLine);
-        Rect inside{box.x + 14, box.y, box.w - 28, box.h};
-        if (query_.empty()) textIn("Search foods", f_.body, kMuted, inside);
-        else textIn(fit(query_, f_.body, inside.w), f_.body, kInk, inside);
+        // Search field: just a line, with a caret
+        const Rect field{24, 84, W - 48, 48};
+        const std::string placeholder = "Search " + std::to_string(kFoodCount) + " foods";
+        if (query_.empty()) {
+            textIn(placeholder, f_.title, kLine, field);
+            fill(Rect{field.x, field.y + 10, 2, 28}, kAccent);
+        } else {
+            const std::string shown = fit(query_, f_.title, field.w - 8);
+            textIn(shown, f_.title, kInk, field);
+            fill(Rect{field.x + textWidth(shown, f_.title) + 3, field.y + 10, 2, 28}, kAccent);
+        }
+        fill(Rect{24, 134, W - 48, 2}, query_.empty() ? kLine : kInk);
 
-        // Region filter: plain words, drag sideways to scroll
-        chipRect_ = Rect{0, 148, W, 36};
+        // Region filter: pills, drag sideways to scroll
+        chipRect_ = Rect{0, 146, W, 42};
         setClip(chipRect_);
         int x = 24 - chipScroll_;
         for (int i = 0; i < kRegionCount; ++i) {
             const std::string label = i == 0 ? "All" : kRegions[i];
-            const int w = textWidth(label, f_.small);
-            const bool selected = i == region_;
-            textIn(label, f_.small, selected ? kInk : kMuted, Rect{x, 148, w, 32});
-            if (selected) fill(Rect{x, 180, w, 2}, kInk);
-            button(Rect{std::max(x - 8, 0), 148, w + 16, 36}, [this, i] { setRegion(i); });
-            x += w + 22;
+            const int w = textWidth(label, f_.small) + 28;
+            pill(Rect{x, 150, w, 34}, label, i == region_, true, [this, i] { setRegion(i); });
+            x += w + 8;
         }
-        maxChipScroll_ = std::max(0, x + chipScroll_ + 2 - W);
+        maxChipScroll_ = std::max(0, x + chipScroll_ + 16 - W);
         chipScroll_ = std::min(chipScroll_, maxChipScroll_);
         clearClip();
-        hline(0, W, 184, kLine);
 
-        const int listTop = 190;
-        const int rowH = 62;
+        const int listTop = 196;
+        const int rowH = 66;
         listRect_ = Rect{0, listTop, W, kLogicalH - listTop};
         maxScroll_ = std::max(0, static_cast<int>(results_.size()) * rowH - listRect_.h);
         scroll_ = clampScroll(scroll_);
 
         setClip(listRect_);
         if (results_.empty()) {
-            textIn("No matches", f_.small, kMuted, Rect{0, listTop, W, 80}, Align::Center);
+            textIn("No matches", f_.title, kMuted, Rect{0, listTop + 20, W, 50}, Align::Center);
         }
         for (std::size_t n = 0; n < results_.size(); ++n) {
             const std::size_t foodIndex = results_[n];
@@ -747,12 +895,13 @@ private:
             const int rowTop = listTop + static_cast<int>(n) * rowH - scroll_;
             if (rowTop + rowH <= listTop || rowTop >= kLogicalH) continue;
 
-            text(fit(food.name, f_.body, W - 48), f_.body, kInk, 24, rowTop + 8);
-            std::string detail = std::to_string(static_cast<int>(std::lround(food.per100g[kcalIdx_]))) +
-                                 " kcal per 100 g";
-            if (food.region > 0) detail += std::string("  ·  ") + kRegions[food.region];
+            text(fit(food.name, f_.body, W - 130), f_.body, kInk, 24, rowTop + 10);
+            std::string detail = food.region > 0 ? kRegions[food.region] : "USDA";
             if (food.estimate) detail += "  ·  estimate";
-            text(fit(detail, f_.small, W - 48), f_.small, kMuted, 24, rowTop + 34);
+            text(fit(detail, f_.small, W - 130), f_.small, kMuted, 24, rowTop + 36);
+            const int kcal = static_cast<int>(std::lround(food.per100g[kcalIdx_]));
+            text(std::to_string(kcal), f_.title, kInk, W - 24, rowTop + 8, Align::Right);
+            text("kcal / 100 g", f_.small, kMuted, W - 24, rowTop + 36, Align::Right);
             hline(24, W - 24, rowTop + rowH - 1, kLine);
             rowButton(rowTop, rowH, [this, foodIndex] { chooseFood(foodIndex); });
         }
@@ -765,94 +914,91 @@ private:
         const float g = gramsEntered();
         const float amount = amountValue();
 
-        textIn(fit(food.name, f_.body, W - 32), f_.body, kInk, Rect{16, 84, W - 32, 32}, Align::Center);
-        if (food.estimate) {
-            textIn("Estimated from USDA ingredients", f_.small, kMuted, Rect{16, 112, W - 32, 20}, Align::Center);
-        }
+        textIn(fit(food.name, f_.title, W - 40), f_.title, kInk, Rect{20, 76, W - 40, 34}, Align::Center);
+        std::string sub = food.region > 0 ? kRegions[food.region] : "USDA";
+        if (food.estimate) sub += "  ·  estimate";
+        textIn(sub, f_.small, kMuted, Rect{20, 110, W - 40, 20}, Align::Center);
 
-        // Amount being typed, in the chosen unit
-        const MeasureUnit& unit = kUnits[unit_];
-        const std::string unitWord = std::string(" ") + (amount == 1.0f ? unit.one : unit.many);
-        textIn((amount_.empty() ? std::string("0") : amount_) + unitWord, f_.big, kInk,
-               Rect{0, 130, W, 56}, Align::Center);
+        // The amount, big, with its unit
+        const std::string number = amount_.empty() ? std::string("0") : amount_;
+        bigNumber(number, unitWord(food, unit_, amount != 1.0f), f_.huge, 0, 130, true, W);
 
         std::string caption;
         const float medium = gramsPerUnit(food, 6);
-        if (unit_ > 0) {
-            caption = amountText(g, "g");
-            if (unit.ml > 0 && unit_ != 9) caption += "  ·  " + std::to_string(static_cast<int>(unit.ml)) + " ml each";
-        } else if (medium > 0 && g > 0) {
+        if (unit_ != 0) caption = amountText(g, "g");
+        else if (medium > 0 && g > 0) {
             char buf[64];
             std::snprintf(buf, sizeof buf, "about %.1f medium bowl", g / medium);
             caption = buf;
-        } else if (medium <= 0) {
-            caption = "Only weight is known for this food";
         }
-        textIn(caption, f_.small, kMuted, Rect{0, 188, W, 22}, Align::Center);
+        textIn(caption, f_.small, kMuted, Rect{0, 206, W, 22}, Align::Center);
 
-        // Unit selector: two rows of five. Volume units are greyed out when unavailable.
+        // Units that work for this food, drag sideways for more
+        chipRect_ = Rect{0, 236, W, 42};
+        setClip(chipRect_);
+        int x = 24 - chipScroll_;
         for (int i = 0; i < kUnitCount; ++i) {
-            const Rect r{16 + (i % 5) * 74, 218 + (i / 5) * 40, 68, 34};
-            const bool available = gramsPerUnit(food, i) > 0;
-            if (i == unit_) {
-                roundRect(r, 12, kInk);
-                textIn(kUnits[i].label, f_.small, kWhite, r, Align::Center);
-            } else {
-                outlined(r, 12, kLine);
-                textIn(kUnits[i].label, f_.small, available ? kInk : kLine, r, Align::Center);
-            }
-            if (available) button(r, [this, i] { setUnit(i); });
+            if (gramsPerUnit(food, i) <= 0) continue;
+            const std::string label = unitLabel(food, i);
+            const int w = std::max(56, textWidth(label, f_.small) + 28);
+            pill(Rect{x, 240, w, 34}, label, i == unit_, true, [this, i] { setUnit(i); });
+            x += w + 8;
         }
+        maxChipScroll_ = std::max(0, x + chipScroll_ + 16 - W);
+        chipScroll_ = std::min(chipScroll_, maxChipScroll_);
+        clearClip();
 
         // Quick amounts
         const char* const* quick = quickAmounts(unit_);
         for (int i = 0; i < 4; ++i) {
-            const Rect r{16 + i * 94, 304, 86, 36};
-            outlined(r, 12, kLine);
+            const Rect r{24 + i * 90, 288, 82, 34};
             const std::string value = quick[i];
-            textIn(value, f_.small, kInk, r, Align::Center);
-            button(r, [this, value] { amount_ = value; freshAmount_ = true; });
+            pill(r, value, false, true, [this, value] { amount_ = value; freshAmount_ = true; });
         }
 
-        // Number pad
+        // Number pad: just numerals
         const char* keys[4][3] = {
             {"1", "2", "3"},
             {"4", "5", "6"},
             {"7", "8", "9"},
-            {".", "0", "Del"},
+            {".", "0", "<"},
         };
         for (int row = 0; row < 4; ++row) {
             for (int col = 0; col < 3; ++col) {
-                const Rect r{16 + col * 125, 352 + row * 54, 117, 48};
+                const Rect r{24 + col * 120, 332 + row * 56, 112, 52};
                 const std::string key = keys[row][col];
-                outlined(r, 12, kLine);
-                textIn(key, f_.body, kInk, r, Align::Center);
-                if (key == "Del") {
+                if (key == "<") {
+                    // backspace arrow
+                    const float cx = r.x + r.w / 2.0f, cy = r.y + r.h / 2.0f;
+                    thickLine(cx - 12, cy, cx + 12, cy, 2.5f, kMuted);
+                    thickLine(cx - 12, cy, cx - 4, cy - 7, 2.5f, kMuted);
+                    thickLine(cx - 12, cy, cx - 4, cy + 7, 2.5f, kMuted);
                     button(r, [this] {
                         freshAmount_ = false;
                         if (!amount_.empty()) amount_.pop_back();
-                    });
+                    }, 16);
                 } else {
-                    button(r, [this, key] { appendAmountKey(key); });
+                    textIn(key, f_.big, kInk, r, Align::Center);
+                    button(r, [this, key] { appendAmountKey(key); }, 16);
                 }
             }
         }
 
         // Result for this amount
+        hline(24, W - 24, 566, kLine);
         const float kcal = food.per100g[kcalIdx_] * g / 100.0f;
-        textIn(std::to_string(static_cast<int>(std::lround(kcal))) + " kcal", f_.title, kInk,
-               Rect{0, 578, W, 40}, Align::Center);
+        bigNumber(std::to_string(static_cast<int>(std::lround(kcal))), "kcal", f_.big, 24, 578, false, 0);
         const auto macro = [&](int idx) {
             if (idx < 0 || food.per100g[idx] < 0) return std::string("-");
             return amountText(food.per100g[idx] * g / 100.0f, "g");
         };
-        const std::string macros =
-            "Protein " + macro(protIdx_) + "   Carbs " + macro(carbIdx_) + "   Fat " + macro(fatIdx_);
-        textIn(macros, f_.small, kMuted, Rect{0, 622, W, 24}, Align::Center);
+        legend(24, 636, "Protein", macro(protIdx_), kAccent);
+        legend(144, 636, "Carbs", macro(carbIdx_), kCarb);
+        legend(264, 636, "Fat", macro(fatIdx_), kFatColor);
 
-        secondary(Rect{16, kBtnY, 128, kBtnH}, "Cancel", [this] { navigateBack(); });
-        if (g > 0) primary(Rect{152, kBtnY, 232, kBtnH}, "Add to diary", [this] { addChosen(); });
-        else disabledButton(Rect{152, kBtnY, 232, kBtnH}, "Add to diary");
+        const Rect add{20, kBtnY, W - 40, kBtnH};
+        if (g > 0) primary(add, "Add to diary", [this] { addChosen(); });
+        else disabledButton(add, "Add to diary");
     }
 
     // ---------- Nutrients screen ----------
@@ -862,17 +1008,16 @@ private:
         header("Nutrients");
 
         const bool isToday = viewDate_ == todayString();
-        textIn(isToday ? "Today" : viewDate_, f_.small, kMuted, Rect{0, 80, W, 20}, Align::Center);
-        textIn("* some foods have no data for this nutrient", f_.small, kMuted,
-               Rect{0, 100, W, 20}, Align::Center);
+        textIn(std::string(isToday ? "Today" : viewDate_) + "  ·  bars show % of daily value", f_.small, kMuted,
+               Rect{0, 78, W, 24}, Align::Center);
 
         const DayTotals totals = tracker_.totalsForDate(viewDate_);
         const std::size_t count = tracker_.entriesForDate(viewDate_).size();
 
-        const int listTop = 132;
-        const int rowH = 58;
+        const int listTop = 112;
+        const int rowH = 62;
         listRect_ = Rect{0, listTop, W, kLogicalH - listTop};
-        maxScroll_ = std::max(0, static_cast<int>(kNutrientCount) * rowH - listRect_.h);
+        maxScroll_ = std::max(0, static_cast<int>(kNutrientCount) * rowH - listRect_.h + 8);
         scroll_ = clampScroll(scroll_);
 
         setClip(listRect_);
@@ -883,20 +1028,21 @@ private:
             text(kNutrients[n].label, f_.body, kInk, 24, rowTop + 8);
             if (totals.known[n] == 0) {
                 text("no data", f_.small, kMuted, W - 24, rowTop + 10, Align::Right);
-            } else {
-                std::string value = amountText(totals.amount[n], kNutrients[n].unit);
-                if (static_cast<std::size_t>(totals.known[n]) < count) value += " *";
-                text(value, f_.body, kInk, W - 24, rowTop + 8, Align::Right);
-
-                const DailyValue* dv = dailyValueFor(kNutrients[n].key);
-                if (dv && dv->amount > 0) {
-                    char pct[48];
-                    std::snprintf(pct, sizeof pct, "%d%% of daily value",
-                                  static_cast<int>(std::lround(totals.amount[n] / dv->amount * 100.0f)));
-                    text(pct, f_.small, kMuted, 24, rowTop + 32);
-                }
+                continue;
             }
-            hline(24, W - 24, rowTop + rowH - 1, kLine);
+            std::string value = amountText(totals.amount[n], kNutrients[n].unit);
+            if (static_cast<std::size_t>(totals.known[n]) < count) value += " *";
+            text(value, f_.bodyB, kInk, W - 24, rowTop + 8, Align::Right);
+
+            const DailyValue* dv = dailyValueFor(kNutrients[n].key);
+            if (dv && dv->amount > 0) {
+                const float ratio = totals.amount[n] / dv->amount;
+                const bool warn = dv->limit && ratio > 1.0f;
+                bar(Rect{24, rowTop + 42, W - 48 - 56, 4}, ratio, warn ? kWarn : kAccent);
+                char pct[16];
+                std::snprintf(pct, sizeof pct, "%d%%", static_cast<int>(std::lround(ratio * 100.0f)));
+                text(pct, f_.small, warn ? kWarn : kMuted, W - 24, rowTop + 34, Align::Right);
+            }
         }
         clearClip();
     }
@@ -928,6 +1074,14 @@ private:
     int pressX_ = 0, pressY_ = 0, pressScroll_ = 0, pressChipScroll_ = 0;
 
     std::vector<Button> buttons_;
+
+    // Smooth scrolling and text cache
+    struct CachedText { SDL_Texture* tex; int w, h; };
+    std::unordered_map<std::string, CachedText> textCache_;
+    float flingV_ = 0.0f;
+    int lastMoveY_ = 0;
+    Uint32 lastMoveT_ = 0;
+    Uint32 lastTick_ = 0;
 
     int pendingDelete_ = -1;
 
@@ -979,7 +1133,7 @@ int main(int, char**) {
     fonts.small = openFont(14, scale, FontKind::Sans);
     fonts.smallB = openFont(14, scale, FontKind::SansBold);
     fonts.big = openFont(34, scale, FontKind::Serif);
-    fonts.huge = openFont(48, scale, FontKind::Serif);
+    fonts.huge = openFont(56, scale, FontKind::Serif);
     if (!fonts.title || !fonts.body || !fonts.bodyB || !fonts.small || !fonts.smallB || !fonts.big || !fonts.huge) {
         SDL_Log("No font found. Put a .ttf file named font.ttf next to the app. %s", TTF_GetError());
         return 1;
@@ -997,8 +1151,7 @@ int main(int, char**) {
     SDL_RenderPresent(ren);
 
     bool running = true;
-    SDL_Event e;
-    while (running && SDL_WaitEvent(&e)) {
+    const auto handle = [&](const SDL_Event& e) {
         switch (e.type) {
             case SDL_QUIT:
                 running = false;
@@ -1028,10 +1181,21 @@ int main(int, char**) {
             default:
                 break;
         }
-        if (running) {
-            app.draw();
-            SDL_RenderPresent(ren);
+    };
+
+    SDL_Event e;
+    while (running) {
+        // Sleep until something happens, except while a flick is still gliding
+        const bool got = app.animating() ? SDL_WaitEventTimeout(&e, 8) != 0 : SDL_WaitEvent(&e) != 0;
+        if (got) {
+            handle(e);
+            // Handle everything that piled up, then draw once
+            while (running && SDL_PollEvent(&e)) handle(e);
         }
+        if (!running) break;
+        app.tick();
+        app.draw();
+        SDL_RenderPresent(ren);
     }
 
     TTF_CloseFont(fonts.title);

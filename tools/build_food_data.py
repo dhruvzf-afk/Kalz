@@ -227,6 +227,12 @@ SR_PICK = [
     (r"Egg, whole, cooked, hard-boiled$", "Egg (anda), boiled"),
     (r"Egg, whole, cooked, fried$", "Egg (anda), fried"),
     (r"Egg, whole, cooked, scrambled$", "Egg (anda), scrambled"),
+    (r"Egg, whole, cooked, poached$", "Egg (anda), poached"),
+    (r"Egg, whole, cooked, omelet$", "Egg omelette, plain (USDA)"),
+    (r"Egg, white, raw, fresh$", "Egg white, raw"),
+    (r"Egg, yolk, raw, fresh$", "Egg yolk, raw"),
+    (r"Egg, quail, whole, fresh, raw$", "Quail egg (bater), raw"),
+    (r"Egg, duck, whole, fresh, raw$", "Duck egg, raw"),
     # Meat, fish
     (r"Chicken, broilers or fryers, meat only, raw$", "Chicken, meat only, raw"),
     (r"Chicken, broilers or fryers, meat only, cooked, roasted$", "Chicken, meat only, roasted"),
@@ -395,9 +401,37 @@ FAST_FNDDS = [
     (r"Taco, meat, no cheese$", "Taco"),
 ]
 
+# One serving of a food: display name -> (grams, word). Shown as an extra measuring unit.
+SERVING = {
+    "Egg (anda), raw": (50, "egg"), "Egg (anda), boiled": (50, "egg"), "Egg (anda), fried": (46, "egg"),
+    "Egg (anda), scrambled": (61, "egg"), "Egg (anda), poached": (50, "egg"),
+    "Egg omelette, plain (USDA)": (61, "egg"), "Egg white, raw": (33, "white"), "Egg yolk, raw": (17, "yolk"),
+    "Quail egg (bater), raw": (9, "egg"), "Duck egg, raw": (70, "egg"),
+    "Roti / chapati": (40, "roti"), "Naan": (90, "naan"), "Paratha, plain": (80, "paratha"),
+    "Puri": (25, "puri"), "Idli": (40, "idli"), "Dosa, plain": (100, "dosa"), "Samosa": (60, "samosa"),
+    "Banana (kela), raw": (118, "banana"), "Apple (seb), raw": (182, "apple"),
+    "White bread, 1 slice type": (28, "slice"), "Whole wheat bread": (28, "slice"),
+}
+# Recipes whose whole batch is one serving: name prefix -> word
+SERVING_WHOLE = [
+    ("Plain dosa", "dosa"), ("Masala dosa", "dosa"), ("Uttapam", "uttapam"), ("Appam", "appam"),
+    ("Kerala parotta", "parotta"), ("Luchi", "luchi"), ("Baati", "baati"), ("Bajra roti", "roti"),
+    ("Makki di roti", "roti"), ("Pyaaz kachori", "kachori"), ("Bhatura", "bhatura"), ("Pav (bread", "pav"),
+    ("Vada pav", "vada pav"), ("Veg burger", "burger"), ("Veg grilled sandwich", "sandwich"),
+    ("Paneer kathi roll", "roll"), ("Chicken kathi roll", "roll"), ("Egg roll (street", "roll"),
+    ("Paneer paratha", "paratha"), ("Aloo paratha", "paratha"), ("Veg momos", "6 pcs"),
+    ("Chicken momos", "6 pcs"), ("Pani puri", "6 pcs"), ("Koki", "koki"), ("Puran poli", "poli"),
+    ("Thalipeeth", "thalipeeth"), ("Litti chokha", "litti"), ("Mitho lolo", "lolo"),
+    ("Chicken shawarma wrap", "wrap"), ("Chicken shawarma plate", "plate"), ("Crispy chicken burger", "burger"),
+    ("Chicken sandwich", "sandwich"), ("Masala omelette", "omelette"), ("Plain omelette", "omelette"),
+    ("Egg white omelette", "omelette"), ("Bread omelette", "omelette"), ("Egg paratha", "paratha"),
+    ("Egg dosa", "dosa"), ("Egg sandwich", "sandwich"), ("French toast", "serving"),
+    ("Dal pakwan", "serving"), ("Chicken seekh kebab", "2 pcs"), ("Chicken lollipop", "4 pcs"),
+]
+
 # Region filter chips in the app. Index 0 means "no region".
 REGIONS = ["", "Everyday", "North Indian", "Gujarati", "Rajasthani", "Maharashtrian", "Sindhi",
-           "South Indian", "Bengali", "Goan", "Fast food"]
+           "South Indian", "Bengali", "Goan", "Fast food", "Chicken", "Eggs", "Protein"]
 
 INGREDIENTS = {
     "water": ("zero", None),
@@ -427,6 +461,9 @@ INGREDIENTS = {
     "moong_raw": ("sr", r"Mung beans, mature seeds, raw$"),
     "pasta_dry": ("sr", r"Pasta, dry, enriched$"),
     "bread": ("sr", r"Bread, white, commercially prepared \(includes soft bread crumbs\)$"),
+    "egg_raw": ("sr", r"Egg, whole, raw, fresh$"),
+    "egg_white": ("sr", r"Egg, white, raw, fresh$"),
+    "mayo": ("sr", r"Salad dressing, mayonnaise, regular$"),
     "capsicum": ("sr", r"Peppers, sweet, green, raw$"),
     "rice_cooked": ("sr", r"Rice, white, long-grain, regular, unenriched, cooked without salt$"),
     "rice_raw": ("sr", r"Rice, white, long-grain, regular, raw, unenriched$"),
@@ -653,6 +690,21 @@ def main():
             else:
                 vec.append(round(sums[n] / mass * 100.0, 3))
         add(rec["name"], vec, float(rec.get("density", -1)), True, 0, rec.get("region", ""))
+        entries[rec["name"].lower()]["serving"] = None
+        for prefix, word in SERVING_WHOLE:
+            if rec["name"].startswith(prefix):
+                entries[rec["name"].lower()]["serving"] = (round(mass, 1), word)
+                break
+
+    # 1b. Packaged products, from the numbers printed on the label (per serving)
+    keys = [k for _, k, _, _ in NUTRIENTS]
+    for prod in data.get("products", []):
+        g = float(prod["serving_g"])
+        vec = [-1.0] * N
+        for k, v in prod["per_serving"].items():
+            vec[keys.index(k)] = round(v / g * 100.0, 3)
+        add(prod["name"], vec, float(prod.get("density", -1)), True, 0, prod.get("region", "Protein"))
+        entries[prod["name"].lower()]["serving"] = (g, prod["serving_word"])
 
     # 2. FNDDS dishes
     for desc, display in FNDDS_PICK:
@@ -681,6 +733,18 @@ def main():
         if item["vec"][0] >= 0:
             add(title_case_name(item["desc"]), item["vec"], density_of(item), False, 3)
 
+    # Serving sizes for generic foods, and region tags for chicken and egg foods
+    by_display = {k: v for k, v in entries.items()}
+    for name, (g, word) in SERVING.items():
+        if name.lower() in by_display:
+            by_display[name.lower()]["serving"] = (g, word)
+    for e in entries.values():
+        if e["region"] == 0:
+            if re.search(r"chicken|shawarma", e["name"], re.I):
+                e["region"] = REGIONS.index("Chicken")
+            elif re.search(r"\begg\b|\beggs\b|\(anda\)|omelet", e["name"], re.I):
+                e["region"] = REGIONS.index("Eggs")
+
     rows = sorted(entries.values(), key=lambda e: e["name"].lower())
     rows = [r for r in rows if r["vec"][0] >= 0]
 
@@ -695,8 +759,8 @@ def main():
         for _, key, label, unit in NUTRIENTS:
             out.write('    {"%s", "%s", "%s"},\n' % (key, label, unit))
         out.write("};\n\n")
-        out.write("// per100g: amounts per 100 g (-1 = no data). gramsPerMl: density for bowl measures (-1 = unknown).\n")
-        out.write("struct FoodRecord { const char* name; float gramsPerMl; bool estimate; unsigned char region; float per100g[kNutrientCount]; };\n\n")
+        out.write("// per100g: amounts per 100 g (-1 = no data). gramsPerMl: density for bowl measures (-1 = unknown). servingG/servingName: one piece or scoop (-1 = none).\n")
+        out.write("struct FoodRecord { const char* name; float gramsPerMl; bool estimate; unsigned char region; float servingG; const char* servingName; float per100g[kNutrientCount]; };\n\n")
         out.write("// Region 0 = none. Indices match kRegions.\n")
         out.write("constexpr int kRegionCount = %d;\n" % len(REGIONS))
         out.write("constexpr const char* kRegions[kRegionCount] = {%s};\n\n" % ", ".join(cpp_string(x) for x in REGIONS))
@@ -704,8 +768,11 @@ def main():
         out.write("constexpr FoodRecord kFoods[kFoodCount] = {\n")
         for r in rows:
             nums = ", ".join("%g" % v for v in r["vec"])
-            out.write("    {%s, %g, %s, %d, {%s}},\n" % (cpp_string(r["name"]), round(r["dens"], 3) if r["dens"] > 0 else -1,
-                                                           "true" if r["est"] else "false", r["region"], nums))
+            serving = r.get("serving")
+            out.write("    {%s, %g, %s, %d, %g, %s, {%s}},\n" % (
+                cpp_string(r["name"]), round(r["dens"], 3) if r["dens"] > 0 else -1,
+                "true" if r["est"] else "false", r["region"],
+                serving[0] if serving else -1, cpp_string(serving[1]) if serving else '""', nums))
         out.write("};\n")
 
     # Report

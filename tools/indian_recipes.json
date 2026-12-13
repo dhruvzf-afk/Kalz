@@ -6476,6 +6476,1782 @@
      1
     ]
    ]
+  },
+  {
+   "name": "Chicken shawarma wrap (1 wrap)",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 40,
+   "ingredients": [
+    [
+     "maida",
+     70
+    ],
+    [
+     "water",
+     35
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "chicken_raw",
+     120
+    ],
+    [
+     "yogurt",
+     40
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "lemon_juice",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "mayo",
+     15
+    ],
+    [
+     "cucumber",
+     25
+    ],
+    [
+     "tomato",
+     25
+    ],
+    [
+     "onion",
+     15
+    ],
+    [
+     "cabbage",
+     20
+    ]
+   ]
+  },
+  {
+   "name": "Chicken shawarma (meat only)",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 60,
+   "ingredients": [
+    [
+     "chicken_raw",
+     200
+    ],
+    [
+     "yogurt",
+     30
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "lemon_juice",
+     6
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Chicken shawarma plate (with rice and salad)",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 45,
+   "ingredients": [
+    [
+     "rice_cooked",
+     150
+    ],
+    [
+     "chicken_raw",
+     150
+    ],
+    [
+     "yogurt",
+     25
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "lemon_juice",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "cucumber",
+     40
+    ],
+    [
+     "tomato",
+     40
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "mayo",
+     15
+    ]
+   ]
+  },
+  {
+   "name": "Chicken 65",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 70,
+   "ingredients": [
+    [
+     "chicken_raw",
+     250
+    ],
+    [
+     "cornmeal",
+     15
+    ],
+    [
+     "maida",
+     15
+    ],
+    [
+     "egg_raw",
+     25
+    ],
+    [
+     "yogurt",
+     20
+    ],
+    [
+     "oil",
+     45
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "lemon_juice",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Chicken lollipop (4 pieces)",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 100,
+   "ingredients": [
+    [
+     "chicken_raw",
+     300
+    ],
+    [
+     "maida",
+     25
+    ],
+    [
+     "cornmeal",
+     15
+    ],
+    [
+     "egg_raw",
+     25
+    ],
+    [
+     "oil",
+     55
+    ],
+    [
+     "garlic",
+     6
+    ],
+    [
+     "ginger",
+     6
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Chicken korma",
+   "region": "Chicken",
+   "density": 0.95,
+   "loss": 100,
+   "ingredients": [
+    [
+     "chicken_raw",
+     350
+    ],
+    [
+     "yogurt",
+     100
+    ],
+    [
+     "onion",
+     120
+    ],
+    [
+     "cashew",
+     30
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "ghee",
+     15
+    ],
+    [
+     "ginger",
+     10
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Kadhai chicken",
+   "region": "Chicken",
+   "density": 0.95,
+   "loss": 120,
+   "ingredients": [
+    [
+     "chicken_raw",
+     400
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "capsicum",
+     80
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "coriander_seed",
+     4
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Chicken do pyaza",
+   "region": "Chicken",
+   "density": 0.95,
+   "loss": 130,
+   "ingredients": [
+    [
+     "chicken_raw",
+     400
+    ],
+    [
+     "onion",
+     250
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "yogurt",
+     50
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Palak chicken (chicken saag)",
+   "region": "Chicken",
+   "density": 0.95,
+   "loss": 200,
+   "ingredients": [
+    [
+     "chicken_raw",
+     350
+    ],
+    [
+     "spinach",
+     300
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "cream",
+     30
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     50
+    ]
+   ]
+  },
+  {
+   "name": "Kerala chicken stew",
+   "region": "Chicken",
+   "density": 1.0,
+   "loss": 50,
+   "ingredients": [
+    [
+     "chicken_raw",
+     350
+    ],
+    [
+     "potato_raw",
+     120
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "coconut_milk",
+     200
+    ],
+    [
+     "coconut_oil",
+     15
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "pepper",
+     2
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     250
+    ]
+   ]
+  },
+  {
+   "name": "Chicken seekh kebab (2 pieces)",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 60,
+   "ingredients": [
+    [
+     "chicken_raw",
+     250
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "ginger",
+     6
+    ],
+    [
+     "garlic",
+     6
+    ],
+    [
+     "green_chili",
+     4
+    ],
+    [
+     "coriander_leaves",
+     10
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Chicken malai tikka",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 60,
+   "ingredients": [
+    [
+     "chicken_raw",
+     300
+    ],
+    [
+     "cream",
+     50
+    ],
+    [
+     "yogurt",
+     30
+    ],
+    [
+     "paneer",
+     20
+    ],
+    [
+     "ginger",
+     6
+    ],
+    [
+     "garlic",
+     6
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "pepper",
+     1
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Grilled chicken breast (plain)",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 50,
+   "ingredients": [
+    [
+     "chicken_breast_raw",
+     200
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "pepper",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Peri peri chicken",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 80,
+   "ingredients": [
+    [
+     "chicken_raw",
+     350
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "chili_powder",
+     5
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "lemon_juice",
+     15
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Crispy chicken burger (1 burger)",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 25,
+   "ingredients": [
+    [
+     "maida",
+     70
+    ],
+    [
+     "milk",
+     10
+    ],
+    [
+     "butter",
+     4
+    ],
+    [
+     "sugar",
+     4
+    ],
+    [
+     "water",
+     30
+    ],
+    [
+     "chicken_raw",
+     80
+    ],
+    [
+     "maida",
+     20
+    ],
+    [
+     "cornmeal",
+     15
+    ],
+    [
+     "egg_raw",
+     15
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "mayo",
+     15
+    ],
+    [
+     "cabbage",
+     15
+    ],
+    [
+     "tomato",
+     15
+    ]
+   ]
+  },
+  {
+   "name": "Chicken sandwich (grilled, 2 slices)",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 25,
+   "ingredients": [
+    [
+     "bread",
+     70
+    ],
+    [
+     "chicken_raw",
+     80
+    ],
+    [
+     "mayo",
+     15
+    ],
+    [
+     "cucumber",
+     20
+    ],
+    [
+     "tomato",
+     20
+    ],
+    [
+     "butter",
+     6
+    ],
+    [
+     "onion",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Chicken fried rice (Indo-Chinese)",
+   "region": "Chicken",
+   "density": 0.7,
+   "loss": 20,
+   "ingredients": [
+    [
+     "rice_cooked",
+     250
+    ],
+    [
+     "chicken_raw",
+     80
+    ],
+    [
+     "egg_raw",
+     30
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "carrot",
+     25
+    ],
+    [
+     "cabbage",
+     25
+    ],
+    [
+     "onion",
+     25
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Chicken hakka noodles",
+   "region": "Chicken",
+   "density": 0.6,
+   "loss": 20,
+   "ingredients": [
+    [
+     "pasta_dry",
+     100
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "chicken_raw",
+     80
+    ],
+    [
+     "cabbage",
+     50
+    ],
+    [
+     "carrot",
+     30
+    ],
+    [
+     "capsicum",
+     30
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Chicken manchurian (dry)",
+   "region": "Chicken",
+   "density": 0.85,
+   "loss": 90,
+   "ingredients": [
+    [
+     "chicken_raw",
+     300
+    ],
+    [
+     "cornmeal",
+     25
+    ],
+    [
+     "maida",
+     15
+    ],
+    [
+     "egg_raw",
+     20
+    ],
+    [
+     "oil",
+     50
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "capsicum",
+     40
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "green_chili",
+     6
+    ],
+    [
+     "sugar",
+     4
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Chicken soup (clear)",
+   "region": "Chicken",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "chicken_raw",
+     100
+    ],
+    [
+     "water",
+     450
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "pepper",
+     1
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Fried chicken wings",
+   "region": "Chicken",
+   "density": -1,
+   "loss": 100,
+   "ingredients": [
+    [
+     "chicken_raw",
+     300
+    ],
+    [
+     "maida",
+     30
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Chicken curry (home style, Punjabi)",
+   "region": "Chicken",
+   "density": 0.95,
+   "loss": 100,
+   "ingredients": [
+    [
+     "chicken_raw",
+     400
+    ],
+    [
+     "onion",
+     150
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "ginger",
+     10
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "coriander_seed",
+     3
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Chicken keema (minced chicken)",
+   "region": "Chicken",
+   "density": 0.9,
+   "loss": 50,
+   "ingredients": [
+    [
+     "chicken_raw",
+     300
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "peas",
+     60
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Masala omelette (2 eggs)",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 10,
+   "ingredients": [
+    [
+     "egg_raw",
+     120
+    ],
+    [
+     "onion",
+     25
+    ],
+    [
+     "tomato",
+     15
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "coriander_leaves",
+     5
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "salt",
+     1.5
+    ],
+    [
+     "turmeric",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "Plain omelette (2 eggs)",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 5,
+   "ingredients": [
+    [
+     "egg_raw",
+     120
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Egg white omelette (3 whites)",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 5,
+   "ingredients": [
+    [
+     "egg_white",
+     100
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "onion",
+     15
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bread omelette",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 10,
+   "ingredients": [
+    [
+     "egg_raw",
+     120
+    ],
+    [
+     "bread",
+     56
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "salt",
+     1.5
+    ],
+    [
+     "butter",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Egg paratha",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 15,
+   "ingredients": [
+    [
+     "atta",
+     80
+    ],
+    [
+     "egg_raw",
+     55
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "onion",
+     15
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Egg dosa",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 25,
+   "ingredients": [
+    [
+     "rice_raw",
+     60
+    ],
+    [
+     "moong_raw",
+     15
+    ],
+    [
+     "water",
+     90
+    ],
+    [
+     "egg_raw",
+     55
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "onion",
+     10
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Egg biryani",
+   "region": "Eggs",
+   "density": 0.75,
+   "loss": 200,
+   "ingredients": [
+    [
+     "rice_raw",
+     150
+    ],
+    [
+     "egg_boiled",
+     200
+    ],
+    [
+     "yogurt",
+     60
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "garam_masala",
+     4
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     6
+    ],
+    [
+     "water",
+     350
+    ],
+    [
+     "coriander_leaves",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Egg fried rice",
+   "region": "Eggs",
+   "density": 0.7,
+   "loss": 10,
+   "ingredients": [
+    [
+     "rice_cooked",
+     250
+    ],
+    [
+     "egg_raw",
+     100
+    ],
+    [
+     "oil",
+     18
+    ],
+    [
+     "carrot",
+     25
+    ],
+    [
+     "cabbage",
+     25
+    ],
+    [
+     "onion",
+     25
+    ],
+    [
+     "green_beans",
+     25
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Egg sandwich (boiled egg, 2 slices)",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "bread",
+     70
+    ],
+    [
+     "egg_boiled",
+     100
+    ],
+    [
+     "mayo",
+     15
+    ],
+    [
+     "butter",
+     6
+    ],
+    [
+     "cucumber",
+     20
+    ],
+    [
+     "tomato",
+     20
+    ],
+    [
+     "pepper",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Anda masala (dhaba style egg curry)",
+   "region": "Eggs",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "egg_boiled",
+     200
+    ],
+    [
+     "onion",
+     120
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "coriander_seed",
+     2
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Shakshuka",
+   "region": "Eggs",
+   "density": 0.9,
+   "loss": 100,
+   "ingredients": [
+    [
+     "egg_raw",
+     200
+    ],
+    [
+     "tomato",
+     300
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "capsicum",
+     60
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Egg salad",
+   "region": "Eggs",
+   "density": 0.9,
+   "loss": 0,
+   "ingredients": [
+    [
+     "egg_boiled",
+     200
+    ],
+    [
+     "mayo",
+     30
+    ],
+    [
+     "cucumber",
+     40
+    ],
+    [
+     "onion",
+     15
+    ],
+    [
+     "pepper",
+     1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Egg white bhurji",
+   "region": "Eggs",
+   "density": 0.9,
+   "loss": 10,
+   "ingredients": [
+    [
+     "egg_white",
+     200
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "tomato",
+     20
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Masala egg fry",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "egg_boiled",
+     200
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "pepper",
+     1
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "coriander_leaves",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "French toast (2 slices)",
+   "region": "Eggs",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "bread",
+     112
+    ],
+    [
+     "egg_raw",
+     100
+    ],
+    [
+     "milk",
+     60
+    ],
+    [
+     "sugar",
+     10
+    ],
+    [
+     "butter",
+     10
+    ]
+   ]
+  }
+ ],
+ "products": [
+  {
+   "name": "MuscleBlaze Biozyme Performance Whey powder",
+   "serving_g": 33,
+   "serving_word": "scoop",
+   "per_serving": {
+    "KCAL": 122.7,
+    "PROTEIN": 25
+   }
+  },
+  {
+   "name": "Avvatar Absolute Whey powder",
+   "serving_g": 35,
+   "serving_word": "scoop",
+   "per_serving": {
+    "KCAL": 141,
+    "PROTEIN": 27.6
+   }
+  },
+  {
+   "name": "Myprotein Impact Whey Isolate powder",
+   "serving_g": 30,
+   "serving_word": "scoop",
+   "per_serving": {
+    "KCAL": 109,
+    "PROTEIN": 26,
+    "CARBS": 1,
+    "SUGAR": 0.5,
+    "FAT": 0
+   }
+  },
+  {
+   "name": "Optimum Nutrition Gold Standard Whey powder",
+   "serving_g": 30.4,
+   "serving_word": "scoop",
+   "per_serving": {
+    "KCAL": 120,
+    "PROTEIN": 24,
+    "CARBS": 3,
+    "SUGAR": 1,
+    "FAT": 1
+   }
+  },
+  {
+   "name": "Whey protein concentrate powder (generic, 80%)",
+   "serving_g": 30,
+   "serving_word": "scoop",
+   "per_serving": {
+    "KCAL": 120,
+    "PROTEIN": 24,
+    "CARBS": 2.1,
+    "FAT": 1.8
+   }
+  },
+  {
+   "name": "Whey protein isolate powder (generic, 90%)",
+   "serving_g": 30,
+   "serving_word": "scoop",
+   "per_serving": {
+    "KCAL": 111,
+    "PROTEIN": 27,
+    "CARBS": 0.6,
+    "FAT": 0.3
+   }
+  },
+  {
+   "name": "Amul High Protein Buttermilk (200 ml pack)",
+   "serving_g": 206,
+   "serving_word": "pack",
+   "density": 1.03,
+   "per_serving": {
+    "KCAL": 108,
+    "PROTEIN": 15
+   }
+  },
+  {
+   "name": "Amul Protein Lassi, plain (200 ml pack)",
+   "serving_g": 206,
+   "serving_word": "pack",
+   "density": 1.03,
+   "per_serving": {
+    "KCAL": 107,
+    "PROTEIN": 15,
+    "CARBS": 12,
+    "SUGAR": 3.2,
+    "FAT": 1.7,
+    "SAT_FAT": 1.0
+   }
+  },
+  {
+   "name": "Amul High Protein Blueberry Shake (200 ml pack)",
+   "serving_g": 206,
+   "serving_word": "pack",
+   "density": 1.03,
+   "per_serving": {
+    "KCAL": 138,
+    "PROTEIN": 20
+   }
   }
  ]
 }

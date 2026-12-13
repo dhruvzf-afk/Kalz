@@ -164,6 +164,7 @@ std::vector<std::size_t> Tracker::search(const std::string& query, int region, s
 
 float gramsPerUnit(const FoodRecord& food, int unit) {
     if (unit < 0 || unit >= kUnitCount) return -1.0f;
+    if (unit == kServingUnit) return food.servingG > 0 ? food.servingG : -1.0f;
     const MeasureUnit& u = kUnits[unit];
     if (u.grams > 0) return u.grams;
     return food.gramsPerMl > 0 ? food.gramsPerMl * u.ml : -1.0f;

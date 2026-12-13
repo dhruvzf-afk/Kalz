@@ -86,8 +86,11 @@ constexpr MeasureUnit kUnits[] = {
     {"L bowl", "large bowl",  "large bowls",  360.0f, 0.0f},
     {"glass",  "glass",  "glasses", 250.0f, 0.0f},
     {"ml",     "ml",     "ml",      1.0f,   0.0f},
+    {"serving", "serving", "servings", 0.0f, 0.0f},   // one piece or scoop: size and name come from the food
 };
-constexpr int kUnitCount = 10;
+constexpr int kUnitCount = 11;
+constexpr int kServingUnit = 10;
+constexpr int kMlUnit = 9;
 
 // Grams in one unit of this food, or -1 if the food has no known density.
 float gramsPerUnit(const FoodRecord& food, int unit);
