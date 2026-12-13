@@ -93,9 +93,18 @@ bool Tracker::save(const std::string& path) const {
 
 // ---------- Search ----------
 
-std::vector<std::size_t> Tracker::search(const std::string& query, std::size_t maxResults) {
+std::vector<std::size_t> Tracker::search(const std::string& query, int region, std::size_t maxResults) {
     std::vector<std::size_t> starts, contains;
     std::vector<std::string> words = splitWords(query);
+
+    if (words.empty() && region > 0) {
+        // Whole region, alphabetical (kFoods is sorted by name)
+        std::vector<std::size_t> result;
+        for (std::size_t i = 0; i < kFoodCount && result.size() < maxResults; ++i) {
+            if (kFoods[i].region == region) result.push_back(i);
+        }
+        return result;
+    }
 
     if (words.empty()) {
         // Empty search: popular foods first, then the rest alphabetically
@@ -118,10 +127,12 @@ std::vector<std::size_t> Tracker::search(const std::string& query, std::size_t m
     }
 
     for (std::size_t i = 0; i < kFoodCount; ++i) {
+        if (region > 0 && kFoods[i].region != region) continue;
         std::string name = lower(kFoods[i].name);
+        const std::string haystack = name + " " + lower(kRegions[kFoods[i].region]);
         bool allWords = true;
         for (const std::string& w : words) {
-            if (name.find(w) == std::string::npos) { allWords = false; break; }
+            if (haystack.find(w) == std::string::npos) { allWords = false; break; }
         }
         if (!allWords) continue;
         // Foods whose name starts with the first word rank higher

@@ -339,8 +339,37 @@ FNDDS_PICK = [
 ]
 
 # Ingredient keys used in tools/indian_recipes.json -> (source, regex, optional fixed density)
+# Region filter chips in the app. Index 0 means "no region".
+REGIONS = ["", "Everyday", "North Indian", "Gujarati", "Rajasthani", "Maharashtrian", "Sindhi",
+           "South Indian", "Bengali", "Goan"]
+
 INGREDIENTS = {
     "water": ("zero", None),
+    "bajra_flour": ("sr", r"Millet flour$"),
+    "jowar_flour": ("sr", r"Sorghum flour, whole-grain$"),
+    "rice_flour": ("sr", r"Rice flour, white, unenriched$"),
+    "cornmeal": ("sr", r"Cornmeal, whole-grain, yellow$"),
+    "jaggery": ("sr", r"Sugars, brown$"),
+    "sesame": ("sr", r"Seeds, sesame seeds, whole, dried$"),
+    "spinach": ("sr", r"Spinach, raw$"),
+    "mustard_greens": ("sr", r"Mustard greens, raw$"),
+    "pumpkin": ("sr", r"Pumpkin, raw$"),
+    "drumstick": ("sr", r"Drumstick pods, raw$"),
+    "almond": ("sr", r"Nuts, almonds$"),
+    "pistachio": ("sr", r"Nuts, pistachio nuts, raw$"),
+    "banana": ("sr", r"Bananas, raw$"),
+    "fish": ("sr", r"Fish, tilapia, raw$"),
+    "green_beans": ("sr", r"Beans, snap, green, raw$"),
+    "sweet_potato": ("sr", r"Sweet potato, raw, unprepared"),
+    "fennel": ("sr", r"Spices, fennel seed$"),
+    "coriander_seed": ("sr", r"Spices, coriander seed$"),
+    "fenugreek": ("sr", r"Spices, fenugreek seed$"),
+    "pork": ("sr", r"Pork, fresh, loin, whole, separable lean and fat, raw$"),
+    "coconut_oil": ("sr", r"Oil, coconut$"),
+    "mustard_oil": ("sr", r"Oil, mustard$"),
+    "chana_raw": ("sr", r"Chickpeas \(garbanzo beans, bengal gram\), mature seeds, raw$"),
+    "moong_raw": ("sr", r"Mung beans, mature seeds, raw$"),
+    "capsicum": ("sr", r"Peppers, sweet, green, raw$"),
     "rice_cooked": ("sr", r"Rice, white, long-grain, regular, unenriched, cooked without salt$"),
     "rice_raw": ("sr", r"Rice, white, long-grain, regular, raw, unenriched$"),
     "toor_boiled": ("sr", r"Pigeon peas \(red gram\), mature seeds, cooked, boiled, without salt$"),
@@ -526,11 +555,12 @@ def main():
 
     entries = {}   # lowercase display name -> dict(name, vec, dens, est)
 
-    def add(name, vec, dens, est, priority):
+    def add(name, vec, dens, est, priority, region=""):
         key = name.lower()
         if key in entries and entries[key]["priority"] <= priority:
             return
-        entries[key] = {"name": name, "vec": vec, "dens": dens, "est": est, "priority": priority}
+        entries[key] = {"name": name, "vec": vec, "dens": dens, "est": est, "priority": priority,
+                        "region": REGIONS.index(region)}
 
     # 1. Recipes (estimates) - highest priority
     data = json.load(open(a.recipes, encoding="utf-8"))
@@ -564,7 +594,7 @@ def main():
                 vec.append(-1.0)
             else:
                 vec.append(round(sums[n] / mass * 100.0, 3))
-        add(rec["name"], vec, float(rec.get("density", -1)), True, 0)
+        add(rec["name"], vec, float(rec.get("density", -1)), True, 0, rec.get("region", ""))
 
     # 2. FNDDS dishes
     for desc, display in FNDDS_PICK:
@@ -598,13 +628,16 @@ def main():
             out.write('    {"%s", "%s", "%s"},\n' % (key, label, unit))
         out.write("};\n\n")
         out.write("// per100g: amounts per 100 g (-1 = no data). gramsPerMl: density for bowl measures (-1 = unknown).\n")
-        out.write("struct FoodRecord { const char* name; float gramsPerMl; bool estimate; float per100g[kNutrientCount]; };\n\n")
+        out.write("struct FoodRecord { const char* name; float gramsPerMl; bool estimate; unsigned char region; float per100g[kNutrientCount]; };\n\n")
+        out.write("// Region 0 = none. Indices match kRegions.\n")
+        out.write("constexpr int kRegionCount = %d;\n" % len(REGIONS))
+        out.write("constexpr const char* kRegions[kRegionCount] = {%s};\n\n" % ", ".join(cpp_string(x) for x in REGIONS))
         out.write("constexpr std::size_t kFoodCount = %d;\n" % len(rows))
         out.write("constexpr FoodRecord kFoods[kFoodCount] = {\n")
         for r in rows:
             nums = ", ".join("%g" % v for v in r["vec"])
-            out.write("    {%s, %g, %s, {%s}},\n" % (cpp_string(r["name"]), round(r["dens"], 3) if r["dens"] > 0 else -1,
-                                                       "true" if r["est"] else "false", nums))
+            out.write("    {%s, %g, %s, %d, {%s}},\n" % (cpp_string(r["name"]), round(r["dens"], 3) if r["dens"] > 0 else -1,
+                                                           "true" if r["est"] else "false", r["region"], nums))
         out.write("};\n")
 
     # Report

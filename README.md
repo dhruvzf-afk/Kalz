@@ -9,11 +9,11 @@ A minimal C++ / SDL2 app for Android (and desktop, for testing) with two feature
 
 | File | What it does |
 |---|---|
-| `src/food_data.h` | Food and nutrient data (691 foods, per 100 g, with bowl densities). Generated. |
+| `src/food_data.h` | Food and nutrient data (772 foods, per 100 g, with bowl densities). Generated. |
 | `src/core.h`, `src/core.cpp` | Food search, diary, daily totals, saving. No SDL. |
 | `src/main.cpp` | The screens and touch handling (SDL2 + SDL_ttf). |
 | `tools/build_food_data.py` | Rebuilds `food_data.h` from USDA Foundation, SR Legacy and FNDDS CSVs plus `tools/indian_recipes.json`. |
-| `tools/indian_recipes.json` | 52 home-style Indian dishes, computed from USDA ingredients (marked "estimate"). | |
+| `tools/indian_recipes.json` | 135 home-style Indian dishes (Sindhi, Gujarati, Rajasthani, Maharashtrian, North Indian, South Indian, Bengali, Goan), computed from USDA ingredients (marked "estimate"). | |
 | `tests/test_core.cpp` | Tests for the core logic. |
 
 The diary is saved as `diary.txt` in the app's private storage folder.
@@ -44,3 +44,5 @@ The app looks for a system font (Roboto or Noto on Android). If none is found, p
 - Values with no data show as "no data" (not zero). Vitamins D, A and B12 are often missing for plant foods.
 - Indian dishes marked "estimate" are calculated from USDA ingredients, not lab measured. Bowl sizes follow ICMR-NIN katori sizes (small 155 ml, medium 200 ml, large 360 ml); grams per bowl come from each food's density.
 - The calorie goal is 2000 kcal by default. It is stored in `diary.txt` as the `G` line, so it can be edited there until a settings screen is added.
+
+- Recipe notes: methi leaves are approximated with spinach, urad dal with moong dal, rohu/pomfret with tilapia, and paneer with mozzarella. All such dishes are marked "estimate" in the app.

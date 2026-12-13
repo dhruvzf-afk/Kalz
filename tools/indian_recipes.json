@@ -10,7 +10,8 @@
      "paneer",
      100
     ]
-   ]
+   ],
+   "region": ""
   },
   {
    "name": "Dal tadka (toor dal)",
@@ -65,7 +66,8 @@
      "coriander_leaves",
      5
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Moong dal (yellow)",
@@ -108,7 +110,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Masoor dal (red lentils)",
@@ -151,7 +154,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Chana dal (split chickpea)",
@@ -194,7 +198,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Dal makhani",
@@ -245,7 +250,8 @@
      "salt",
      5
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Rajma masala (kidney bean curry)",
@@ -292,7 +298,8 @@
      "salt",
      5
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Chole (chickpea curry)",
@@ -339,7 +346,8 @@
      "salt",
      5
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Lobia curry (black-eyed pea)",
@@ -382,7 +390,8 @@
      "salt",
      5
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Sambar",
@@ -433,7 +442,8 @@
      "salt",
      5
     ]
-   ]
+   ],
+   "region": "South Indian"
   },
   {
    "name": "Rasam",
@@ -472,7 +482,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "South Indian"
   },
   {
    "name": "Kadhi (besan and yogurt)",
@@ -507,7 +518,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Khichdi (rice and moong dal)",
@@ -542,7 +554,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Jeera rice (cumin rice)",
@@ -565,7 +578,8 @@
      "salt",
      3
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Vegetable pulao",
@@ -604,7 +618,8 @@
      "salt",
      3
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Curd rice",
@@ -627,7 +642,8 @@
      "salt",
      2
     ]
-   ]
+   ],
+   "region": "South Indian"
   },
   {
    "name": "Lemon rice",
@@ -662,7 +678,8 @@
      "salt",
      3
     ]
-   ]
+   ],
+   "region": "South Indian"
   },
   {
    "name": "Poha (flattened rice)",
@@ -713,7 +730,8 @@
      "coriander_leaves",
      10
     ]
-   ]
+   ],
+   "region": "Maharashtrian"
   },
   {
    "name": "Sabudana khichdi",
@@ -748,7 +766,8 @@
      "salt",
      1
     ]
-   ]
+   ],
+   "region": "Maharashtrian"
   },
   {
    "name": "Aloo gobi (potato and cauliflower)",
@@ -795,7 +814,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Aloo jeera (cumin potatoes)",
@@ -830,7 +850,8 @@
      "coriander_leaves",
      5
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Bhindi masala (okra)",
@@ -869,7 +890,8 @@
      "salt",
      3
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Baingan bharta (smoked brinjal)",
@@ -908,7 +930,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Lauki sabzi (bottle gourd)",
@@ -943,7 +966,8 @@
      "salt",
      3
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Cabbage sabzi (patta gobi)",
@@ -978,7 +1002,8 @@
      "salt",
      3
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Karela fry (bitter gourd)",
@@ -1009,7 +1034,8 @@
      "salt",
      3
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Matar paneer",
@@ -1056,7 +1082,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Paneer butter masala",
@@ -1107,7 +1134,8 @@
      "salt",
      5
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Butter chicken",
@@ -1166,7 +1194,8 @@
      "water",
      100
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Chicken tikka (grilled)",
@@ -1201,7 +1230,8 @@
      "salt",
      4
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Tandoori chicken",
@@ -1236,7 +1266,8 @@
      "salt",
      5
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Mutton curry (goat)",
@@ -1287,7 +1318,8 @@
      "water",
      300
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Keema (minced goat)",
@@ -1334,7 +1366,8 @@
      "water",
      100
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Egg curry",
@@ -1373,7 +1406,8 @@
      "water",
      200
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Egg bhurji (spiced scrambled eggs)",
@@ -1404,7 +1438,8 @@
      "salt",
      2
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Prawn curry",
@@ -1447,7 +1482,8 @@
      "water",
      100
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Raita (yogurt with cucumber)",
@@ -1470,7 +1506,8 @@
      "salt",
      1
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Sweet lassi",
@@ -1493,7 +1530,8 @@
      "water",
      100
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Mango lassi",
@@ -1520,7 +1558,8 @@
      "water",
      50
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Chaas (salted buttermilk)",
@@ -1543,7 +1582,8 @@
      "salt",
      1
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Masala chai (with milk and sugar)",
@@ -1566,7 +1606,8 @@
      "ginger",
      1
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Kheer (rice pudding)",
@@ -1597,7 +1638,8 @@
      "cardamom",
      1
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Gajar halwa (carrot halwa)",
@@ -1632,7 +1674,8 @@
      "cardamom",
      1
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Suji halwa (semolina halwa)",
@@ -1655,7 +1698,8 @@
      "water",
      300
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Besan ladoo",
@@ -1678,7 +1722,8 @@
      "cardamom",
      1
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Gulab jamun (in syrup)",
@@ -1713,7 +1758,8 @@
      "water",
      50
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Jalebi",
@@ -1740,7 +1786,8 @@
      "water",
      60
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Aloo paratha",
@@ -1771,7 +1818,8 @@
      "salt",
      1
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Besan chilla",
@@ -1810,7 +1858,8 @@
      "salt",
      1
     ]
-   ]
+   ],
+   "region": "Everyday"
   },
   {
    "name": "Dhokla (steamed besan cake)",
@@ -1845,7 +1894,8 @@
      "salt",
      2
     ]
-   ]
+   ],
+   "region": "Gujarati"
   },
   {
    "name": "Aloo tikki",
@@ -1876,7 +1926,8 @@
      "salt",
      3
     ]
-   ]
+   ],
+   "region": "North Indian"
   },
   {
    "name": "Coconut chutney",
@@ -1902,6 +1953,3851 @@
     [
      "salt",
      1
+    ]
+   ],
+   "region": "South Indian"
+  },
+  {
+   "name": "Sindhi kadhi (vegetable besan curry)",
+   "region": "Sindhi",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "besan",
+     60
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "okra",
+     60
+    ],
+    [
+     "potato_raw",
+     80
+    ],
+    [
+     "drumstick",
+     40
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "water",
+     600
+    ],
+    [
+     "tamarind",
+     15
+    ],
+    [
+     "fenugreek",
+     2
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "salt",
+     6
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "coriander_leaves",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Sai bhaji (spinach and dal)",
+   "region": "Sindhi",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "spinach",
+     300
+    ],
+    [
+     "chana_boiled",
+     100
+    ],
+    [
+     "toor_boiled",
+     100
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "coriander_leaves",
+     10
+    ],
+    [
+     "water",
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Dal pakwan (1 pakwan with chana dal)",
+   "region": "Sindhi",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "chana_boiled",
+     200
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "maida",
+     100
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "tamarind",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Koki (Sindhi masala roti)",
+   "region": "Sindhi",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "atta",
+     100
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "water",
+     50
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander_leaves",
+     5
+    ],
+    [
+     "green_chili",
+     2
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Aloo tuk (Sindhi fried potatoes)",
+   "region": "Sindhi",
+   "density": -1,
+   "loss": 60,
+   "ingredients": [
+    [
+     "potato_raw",
+     250
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "chili_powder",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mitho lolo (sweet Sindhi roti)",
+   "region": "Sindhi",
+   "density": -1,
+   "loss": 10,
+   "ingredients": [
+    [
+     "atta",
+     100
+    ],
+    [
+     "sugar",
+     30
+    ],
+    [
+     "ghee",
+     25
+    ],
+    [
+     "water",
+     20
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Methi thepla",
+   "region": "Gujarati",
+   "density": -1,
+   "loss": 15,
+   "ingredients": [
+    [
+     "atta",
+     100
+    ],
+    [
+     "besan",
+     20
+    ],
+    [
+     "spinach",
+     40
+    ],
+    [
+     "yogurt",
+     20
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "sesame",
+     3
+    ],
+    [
+     "salt",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Gujarati dal (sweet and tangy)",
+   "region": "Gujarati",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "toor_boiled",
+     250
+    ],
+    [
+     "water",
+     250
+    ],
+    [
+     "jaggery",
+     15
+    ],
+    [
+     "tamarind",
+     10
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "coconut",
+     10
+    ],
+    [
+     "peanuts",
+     15
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "ginger",
+     3
+    ],
+    [
+     "tomato",
+     40
+    ]
+   ]
+  },
+  {
+   "name": "Undhiyu (mixed vegetables)",
+   "region": "Gujarati",
+   "density": 0.85,
+   "loss": 0,
+   "ingredients": [
+    [
+     "potato_raw",
+     150
+    ],
+    [
+     "sweet_potato",
+     100
+    ],
+    [
+     "eggplant",
+     80
+    ],
+    [
+     "green_beans",
+     60
+    ],
+    [
+     "peas",
+     50
+    ],
+    [
+     "banana",
+     60
+    ],
+    [
+     "coconut",
+     30
+    ],
+    [
+     "besan",
+     30
+    ],
+    [
+     "oil",
+     45
+    ],
+    [
+     "peanuts",
+     15
+    ],
+    [
+     "sesame",
+     8
+    ],
+    [
+     "coriander_leaves",
+     20
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "salt",
+     6
+    ],
+    [
+     "turmeric",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Khandvi",
+   "region": "Gujarati",
+   "density": -1,
+   "loss": 120,
+   "ingredients": [
+    [
+     "besan",
+     100
+    ],
+    [
+     "yogurt",
+     150
+    ],
+    [
+     "water",
+     250
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "sesame",
+     4
+    ],
+    [
+     "mustard_seed",
+     3
+    ],
+    [
+     "coconut",
+     15
+    ],
+    [
+     "coriander_leaves",
+     10
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Dudhi muthia (steamed bottle gourd)",
+   "region": "Gujarati",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "bottle_gourd",
+     250
+    ],
+    [
+     "besan",
+     60
+    ],
+    [
+     "atta",
+     40
+    ],
+    [
+     "semolina",
+     20
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "sesame",
+     5
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "lemon_juice",
+     10
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "coriander_leaves",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Handvo (baked lentil and rice cake)",
+   "region": "Gujarati",
+   "density": -1,
+   "loss": 60,
+   "ingredients": [
+    [
+     "rice_raw",
+     60
+    ],
+    [
+     "moong_raw",
+     40
+    ],
+    [
+     "chana_raw",
+     20
+    ],
+    [
+     "bottle_gourd",
+     100
+    ],
+    [
+     "yogurt",
+     50
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "sesame",
+     5
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sev tamatar nu shaak",
+   "region": "Gujarati",
+   "density": 0.9,
+   "loss": 0,
+   "ingredients": [
+    [
+     "tomato",
+     300
+    ],
+    [
+     "besan",
+     80
+    ],
+    [
+     "oil",
+     70
+    ],
+    [
+     "sugar",
+     10
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Gujarati kadhi (sweet)",
+   "region": "Gujarati",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "yogurt",
+     250
+    ],
+    [
+     "besan",
+     40
+    ],
+    [
+     "water",
+     300
+    ],
+    [
+     "sugar",
+     15
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "fenugreek",
+     1
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "coriander_leaves",
+     5
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "turmeric",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Shrikhand",
+   "region": "Gujarati",
+   "density": 1.1,
+   "loss": 250,
+   "ingredients": [
+    [
+     "yogurt",
+     500
+    ],
+    [
+     "sugar",
+     100
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "pistachio",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Basundi",
+   "region": "Gujarati",
+   "density": 1.05,
+   "loss": 500,
+   "ingredients": [
+    [
+     "milk",
+     1000
+    ],
+    [
+     "sugar",
+     100
+    ],
+    [
+     "almond",
+     10
+    ],
+    [
+     "pistachio",
+     10
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Khakhra (methi)",
+   "region": "Gujarati",
+   "density": -1,
+   "loss": 40,
+   "ingredients": [
+    [
+     "atta",
+     100
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "spinach",
+     10
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Baati (with ghee)",
+   "region": "Rajasthani",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "atta",
+     100
+    ],
+    [
+     "semolina",
+     15
+    ],
+    [
+     "ghee",
+     35
+    ],
+    [
+     "water",
+     45
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Panchmel dal",
+   "region": "Rajasthani",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "toor_boiled",
+     80
+    ],
+    [
+     "chana_boiled",
+     60
+    ],
+    [
+     "moong_boiled",
+     60
+    ],
+    [
+     "lentil_boiled",
+     60
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "ghee",
+     20
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "mustard_seed",
+     1
+    ],
+    [
+     "fenugreek",
+     1
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "coriander_seed",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "green_chili",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Gatte ki sabzi",
+   "region": "Rajasthani",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "besan",
+     100
+    ],
+    [
+     "yogurt",
+     100
+    ],
+    [
+     "oil",
+     45
+    ],
+    [
+     "water",
+     200
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "coriander_seed",
+     2
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "coriander_leaves",
+     8
+    ],
+    [
+     "fennel",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bajra roti",
+   "region": "Rajasthani",
+   "density": -1,
+   "loss": 15,
+   "ingredients": [
+    [
+     "bajra_flour",
+     80
+    ],
+    [
+     "water",
+     55
+    ],
+    [
+     "ghee",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Laal maas (mutton in red chilli gravy)",
+   "region": "Rajasthani",
+   "density": 1.0,
+   "loss": 120,
+   "ingredients": [
+    [
+     "goat_raw",
+     400
+    ],
+    [
+     "ghee",
+     40
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "garlic",
+     25
+    ],
+    [
+     "chili_powder",
+     8
+    ],
+    [
+     "yogurt",
+     100
+    ],
+    [
+     "coriander_seed",
+     3
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "salt",
+     6
+    ],
+    [
+     "water",
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Pyaaz kachori",
+   "region": "Rajasthani",
+   "density": -1,
+   "loss": 45,
+   "ingredients": [
+    [
+     "maida",
+     100
+    ],
+    [
+     "oil",
+     65
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "besan",
+     10
+    ],
+    [
+     "fennel",
+     2
+    ],
+    [
+     "coriander_seed",
+     2
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "water",
+     45
+    ]
+   ]
+  },
+  {
+   "name": "Mirchi vada",
+   "region": "Rajasthani",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "besan",
+     60
+    ],
+    [
+     "green_chili",
+     100
+    ],
+    [
+     "potato_boiled",
+     80
+    ],
+    [
+     "oil",
+     45
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "coriander_seed",
+     1
+    ],
+    [
+     "water",
+     40
+    ]
+   ]
+  },
+  {
+   "name": "Churma",
+   "region": "Rajasthani",
+   "density": -1,
+   "loss": 30,
+   "ingredients": [
+    [
+     "atta",
+     120
+    ],
+    [
+     "ghee",
+     60
+    ],
+    [
+     "jaggery",
+     50
+    ],
+    [
+     "water",
+     50
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "almond",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Malpua",
+   "region": "Rajasthani",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "maida",
+     80
+    ],
+    [
+     "milk",
+     80
+    ],
+    [
+     "sugar",
+     100
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "water",
+     60
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pav bhaji (bhaji only)",
+   "region": "Maharashtrian",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "potato_boiled",
+     150
+    ],
+    [
+     "cauliflower",
+     80
+    ],
+    [
+     "peas",
+     50
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "capsicum",
+     30
+    ],
+    [
+     "butter",
+     40
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "coriander_leaves",
+     5
+    ],
+    [
+     "lemon_juice",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Pav (bread roll)",
+   "region": "Maharashtrian",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "maida",
+     100
+    ],
+    [
+     "milk",
+     30
+    ],
+    [
+     "water",
+     50
+    ],
+    [
+     "butter",
+     5
+    ],
+    [
+     "sugar",
+     6
+    ],
+    [
+     "salt",
+     1.5
+    ]
+   ]
+  },
+  {
+   "name": "Vada pav (1 piece)",
+   "region": "Maharashtrian",
+   "density": -1,
+   "loss": 25,
+   "ingredients": [
+    [
+     "potato_boiled",
+     100
+    ],
+    [
+     "besan",
+     30
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "mustard_seed",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "coriander_leaves",
+     3
+    ],
+    [
+     "maida",
+     70
+    ],
+    [
+     "butter",
+     3
+    ],
+    [
+     "milk",
+     15
+    ],
+    [
+     "water",
+     50
+    ],
+    [
+     "sugar",
+     4
+    ],
+    [
+     "peanuts",
+     5
+    ],
+    [
+     "coconut",
+     5
+    ],
+    [
+     "chili_powder",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Misal (usal with farsan, no pav)",
+   "region": "Maharashtrian",
+   "density": 0.9,
+   "loss": 0,
+   "ingredients": [
+    [
+     "moong_boiled",
+     200
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "coconut",
+     20
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "garam_masala",
+     3
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "tamarind",
+     5
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     250
+    ],
+    [
+     "besan",
+     25
+    ]
+   ]
+  },
+  {
+   "name": "Puran poli",
+   "region": "Maharashtrian",
+   "density": -1,
+   "loss": 40,
+   "ingredients": [
+    [
+     "maida",
+     60
+    ],
+    [
+     "atta",
+     20
+    ],
+    [
+     "chana_boiled",
+     80
+    ],
+    [
+     "jaggery",
+     60
+    ],
+    [
+     "ghee",
+     15
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Thalipeeth",
+   "region": "Maharashtrian",
+   "density": -1,
+   "loss": 25,
+   "ingredients": [
+    [
+     "bajra_flour",
+     30
+    ],
+    [
+     "jowar_flour",
+     30
+    ],
+    [
+     "atta",
+     20
+    ],
+    [
+     "besan",
+     15
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "coriander_leaves",
+     15
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "sesame",
+     3
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "coriander_seed",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "water",
+     60
+    ]
+   ]
+  },
+  {
+   "name": "Sabudana vada",
+   "region": "Maharashtrian",
+   "density": -1,
+   "loss": 30,
+   "ingredients": [
+    [
+     "tapioca_pearl",
+     80
+    ],
+    [
+     "potato_boiled",
+     70
+    ],
+    [
+     "peanuts",
+     30
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "lemon_juice",
+     5
+    ],
+    [
+     "coriander_leaves",
+     5
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Varan (Maharashtrian dal)",
+   "region": "Maharashtrian",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "toor_boiled",
+     250
+    ],
+    [
+     "water",
+     200
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "coriander_leaves",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Bharli vangi (stuffed brinjal)",
+   "region": "Maharashtrian",
+   "density": 0.9,
+   "loss": 80,
+   "ingredients": [
+    [
+     "eggplant",
+     300
+    ],
+    [
+     "peanuts",
+     25
+    ],
+    [
+     "coconut",
+     30
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "sesame",
+     8
+    ],
+    [
+     "jaggery",
+     10
+    ],
+    [
+     "tamarind",
+     5
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "coriander_leaves",
+     8
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Ukdiche modak",
+   "region": "Maharashtrian",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_flour",
+     100
+    ],
+    [
+     "coconut",
+     60
+    ],
+    [
+     "jaggery",
+     50
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "water",
+     100
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Aamras (mango pulp)",
+   "region": "Maharashtrian",
+   "density": 1.05,
+   "loss": 0,
+   "ingredients": [
+    [
+     "mango",
+     450
+    ],
+    [
+     "sugar",
+     20
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Kothimbir vadi",
+   "region": "Maharashtrian",
+   "density": -1,
+   "loss": 30,
+   "ingredients": [
+    [
+     "besan",
+     80
+    ],
+    [
+     "coriander_leaves",
+     100
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "sesame",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "ginger",
+     4
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "water",
+     80
+    ]
+   ]
+  },
+  {
+   "name": "Palak paneer",
+   "region": "North Indian",
+   "density": 0.95,
+   "loss": 200,
+   "ingredients": [
+    [
+     "spinach",
+     400
+    ],
+    [
+     "paneer",
+     150
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "cream",
+     40
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "green_chili",
+     4
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Sarson ka saag",
+   "region": "North Indian",
+   "density": 0.95,
+   "loss": 280,
+   "ingredients": [
+    [
+     "mustard_greens",
+     400
+    ],
+    [
+     "spinach",
+     150
+    ],
+    [
+     "cornmeal",
+     25
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "ginger",
+     10
+    ],
+    [
+     "garlic",
+     15
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "ghee",
+     20
+    ],
+    [
+     "butter",
+     15
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Makki di roti",
+   "region": "North Indian",
+   "density": -1,
+   "loss": 15,
+   "ingredients": [
+    [
+     "cornmeal",
+     100
+    ],
+    [
+     "water",
+     60
+    ],
+    [
+     "ghee",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Bhatura (1 piece)",
+   "region": "North Indian",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "maida",
+     100
+    ],
+    [
+     "yogurt",
+     20
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "semolina",
+     10
+    ],
+    [
+     "sugar",
+     2
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "water",
+     40
+    ]
+   ]
+  },
+  {
+   "name": "Paneer tikka",
+   "region": "North Indian",
+   "density": -1,
+   "loss": 30,
+   "ingredients": [
+    [
+     "paneer",
+     200
+    ],
+    [
+     "yogurt",
+     60
+    ],
+    [
+     "capsicum",
+     40
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "lemon_juice",
+     8
+    ],
+    [
+     "ginger",
+     4
+    ],
+    [
+     "garlic",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Shahi paneer",
+   "region": "North Indian",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "paneer",
+     180
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "cream",
+     60
+    ],
+    [
+     "cashew",
+     25
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "butter",
+     20
+    ],
+    [
+     "oil",
+     10
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Kadhai paneer",
+   "region": "North Indian",
+   "density": 0.95,
+   "loss": 40,
+   "ingredients": [
+    [
+     "paneer",
+     200
+    ],
+    [
+     "capsicum",
+     100
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "coriander_seed",
+     3
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     50
+    ]
+   ]
+  },
+  {
+   "name": "Rogan josh (Kashmiri mutton curry)",
+   "region": "North Indian",
+   "density": 1.0,
+   "loss": 150,
+   "ingredients": [
+    [
+     "goat_raw",
+     400
+    ],
+    [
+     "yogurt",
+     100
+    ],
+    [
+     "mustard_oil",
+     45
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "ginger",
+     15
+    ],
+    [
+     "garlic",
+     15
+    ],
+    [
+     "chili_powder",
+     5
+    ],
+    [
+     "fennel",
+     3
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "salt",
+     6
+    ],
+    [
+     "water",
+     250
+    ]
+   ]
+  },
+  {
+   "name": "Paneer paratha",
+   "region": "North Indian",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "atta",
+     100
+    ],
+    [
+     "paneer",
+     70
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "water",
+     50
+    ],
+    [
+     "salt",
+     1.5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "green_chili",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "Litti chokha (1 litti with chokha)",
+   "region": "North Indian",
+   "density": -1,
+   "loss": 25,
+   "ingredients": [
+    [
+     "atta",
+     100
+    ],
+    [
+     "besan",
+     40
+    ],
+    [
+     "ghee",
+     25
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "water",
+     50
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "mustard_oil",
+     13
+    ],
+    [
+     "eggplant",
+     100
+    ],
+    [
+     "potato_boiled",
+     50
+    ],
+    [
+     "tomato",
+     40
+    ]
+   ]
+  },
+  {
+   "name": "Dum aloo (Kashmiri)",
+   "region": "North Indian",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "potato_boiled",
+     300
+    ],
+    [
+     "yogurt",
+     100
+    ],
+    [
+     "mustard_oil",
+     40
+    ],
+    [
+     "fennel",
+     3
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "chili_powder",
+     4
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Paneer bhurji",
+   "region": "North Indian",
+   "density": 0.9,
+   "loss": 20,
+   "ingredients": [
+    [
+     "paneer",
+     200
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "capsicum",
+     30
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Phirni",
+   "region": "North Indian",
+   "density": 1.05,
+   "loss": 100,
+   "ingredients": [
+    [
+     "milk",
+     500
+    ],
+    [
+     "rice_flour",
+     40
+    ],
+    [
+     "sugar",
+     50
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "pistachio",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Amritsari fish fry",
+   "region": "North Indian",
+   "density": -1,
+   "loss": 60,
+   "ingredients": [
+    [
+     "fish",
+     300
+    ],
+    [
+     "besan",
+     40
+    ],
+    [
+     "oil",
+     45
+    ],
+    [
+     "yogurt",
+     20
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "lemon_juice",
+     10
+    ],
+    [
+     "ginger",
+     6
+    ],
+    [
+     "garlic",
+     6
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Mixed vegetable sabzi",
+   "region": "Everyday",
+   "density": 0.8,
+   "loss": 100,
+   "ingredients": [
+    [
+     "carrot",
+     60
+    ],
+    [
+     "peas",
+     60
+    ],
+    [
+     "potato_raw",
+     80
+    ],
+    [
+     "cauliflower",
+     80
+    ],
+    [
+     "green_beans",
+     50
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "garam_masala",
+     1.5
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Chicken biryani (Hyderabadi style)",
+   "region": "South Indian",
+   "density": 0.75,
+   "loss": 300,
+   "ingredients": [
+    [
+     "rice_raw",
+     200
+    ],
+    [
+     "chicken_raw",
+     300
+    ],
+    [
+     "yogurt",
+     80
+    ],
+    [
+     "onion",
+     120
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "ghee",
+     15
+    ],
+    [
+     "ginger",
+     10
+    ],
+    [
+     "garlic",
+     15
+    ],
+    [
+     "garam_masala",
+     5
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     8
+    ],
+    [
+     "water",
+     450
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "coriander_leaves",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Plain dosa",
+   "region": "South Indian",
+   "density": -1,
+   "loss": 40,
+   "ingredients": [
+    [
+     "rice_raw",
+     100
+    ],
+    [
+     "moong_raw",
+     25
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "salt",
+     1.5
+    ]
+   ]
+  },
+  {
+   "name": "Masala dosa",
+   "region": "South Indian",
+   "density": -1,
+   "loss": 40,
+   "ingredients": [
+    [
+     "rice_raw",
+     100
+    ],
+    [
+     "moong_raw",
+     25
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "potato_boiled",
+     130
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "mustard_seed",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "coriander_leaves",
+     5
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Medu vada",
+   "region": "South Indian",
+   "density": -1,
+   "loss": 30,
+   "ingredients": [
+    [
+     "moong_raw",
+     100
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "onion",
+     10
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "pepper",
+     1
+    ],
+    [
+     "ginger",
+     3
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "water",
+     120
+    ]
+   ]
+  },
+  {
+   "name": "Upma (rava)",
+   "region": "South Indian",
+   "density": 0.85,
+   "loss": 0,
+   "ingredients": [
+    [
+     "semolina",
+     100
+    ],
+    [
+     "water",
+     300
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "green_chili",
+     4
+    ],
+    [
+     "ginger",
+     4
+    ],
+    [
+     "cashew",
+     10
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Ven pongal",
+   "region": "South Indian",
+   "density": 0.9,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_raw",
+     80
+    ],
+    [
+     "moong_raw",
+     40
+    ],
+    [
+     "water",
+     500
+    ],
+    [
+     "ghee",
+     20
+    ],
+    [
+     "cashew",
+     10
+    ],
+    [
+     "pepper",
+     2
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Bisi bele bath",
+   "region": "South Indian",
+   "density": 0.9,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_raw",
+     80
+    ],
+    [
+     "toor_boiled",
+     100
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "peas",
+     30
+    ],
+    [
+     "green_beans",
+     40
+    ],
+    [
+     "tamarind",
+     10
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "coconut",
+     15
+    ],
+    [
+     "chili_powder",
+     3
+    ],
+    [
+     "coriander_seed",
+     3
+    ],
+    [
+     "fenugreek",
+     1
+    ],
+    [
+     "cashew",
+     10
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     450
+    ]
+   ]
+  },
+  {
+   "name": "Avial (mixed vegetables in coconut)",
+   "region": "South Indian",
+   "density": 0.9,
+   "loss": 0,
+   "ingredients": [
+    [
+     "pumpkin",
+     100
+    ],
+    [
+     "drumstick",
+     80
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "green_beans",
+     60
+    ],
+    [
+     "potato_raw",
+     60
+    ],
+    [
+     "banana",
+     50
+    ],
+    [
+     "coconut",
+     60
+    ],
+    [
+     "yogurt",
+     80
+    ],
+    [
+     "coconut_oil",
+     15
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     80
+    ]
+   ]
+  },
+  {
+   "name": "Kerala fish curry",
+   "region": "South Indian",
+   "density": 1.0,
+   "loss": 40,
+   "ingredients": [
+    [
+     "fish",
+     300
+    ],
+    [
+     "coconut_milk",
+     150
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "tamarind",
+     15
+    ],
+    [
+     "coconut_oil",
+     20
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "chili_powder",
+     5
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "fenugreek",
+     1
+    ],
+    [
+     "mustard_seed",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Appam",
+   "region": "South Indian",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "rice_flour",
+     80
+    ],
+    [
+     "coconut_milk",
+     40
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "water",
+     130
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Uttapam (onion tomato)",
+   "region": "South Indian",
+   "density": -1,
+   "loss": 50,
+   "ingredients": [
+    [
+     "rice_raw",
+     80
+    ],
+    [
+     "moong_raw",
+     20
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "tomato",
+     30
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "coriander_leaves",
+     5
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "water",
+     130
+    ],
+    [
+     "salt",
+     1.5
+    ]
+   ]
+  },
+  {
+   "name": "Chicken chettinad",
+   "region": "South Indian",
+   "density": 0.95,
+   "loss": 100,
+   "ingredients": [
+    [
+     "chicken_raw",
+     400
+    ],
+    [
+     "onion",
+     120
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "coconut",
+     40
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "coriander_seed",
+     4
+    ],
+    [
+     "pepper",
+     3
+    ],
+    [
+     "fennel",
+     2
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "chili_powder",
+     4
+    ],
+    [
+     "ginger",
+     10
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Kerala parotta",
+   "region": "South Indian",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "maida",
+     100
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "sugar",
+     3
+    ],
+    [
+     "milk",
+     10
+    ],
+    [
+     "water",
+     50
+    ],
+    [
+     "salt",
+     1.5
+    ]
+   ]
+  },
+  {
+   "name": "Payasam (jaggery and rice)",
+   "region": "South Indian",
+   "density": 1.05,
+   "loss": 200,
+   "ingredients": [
+    [
+     "milk",
+     600
+    ],
+    [
+     "rice_raw",
+     30
+    ],
+    [
+     "jaggery",
+     60
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "cashew",
+     10
+    ],
+    [
+     "raisins",
+     10
+    ],
+    [
+     "cardamom",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Coconut rice",
+   "region": "South Indian",
+   "density": 0.7,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_cooked",
+     250
+    ],
+    [
+     "coconut",
+     40
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "peanuts",
+     15
+    ],
+    [
+     "green_chili",
+     3
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Tamarind rice (puliyogare)",
+   "region": "South Indian",
+   "density": 0.7,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_cooked",
+     250
+    ],
+    [
+     "tamarind",
+     25
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "peanuts",
+     20
+    ],
+    [
+     "sesame",
+     5
+    ],
+    [
+     "mustard_seed",
+     2
+    ],
+    [
+     "fenugreek",
+     1
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Machher jhol (Bengali fish curry)",
+   "region": "Bengali",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "fish",
+     300
+    ],
+    [
+     "potato_raw",
+     120
+    ],
+    [
+     "tomato",
+     50
+    ],
+    [
+     "mustard_oil",
+     30
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     2
+    ],
+    [
+     "chili_powder",
+     2
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "green_chili",
+     4
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     450
+    ]
+   ]
+  },
+  {
+   "name": "Luchi",
+   "region": "Bengali",
+   "density": -1,
+   "loss": 20,
+   "ingredients": [
+    [
+     "maida",
+     100
+    ],
+    [
+     "oil",
+     25
+    ],
+    [
+     "ghee",
+     3
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Rasgulla (in syrup)",
+   "region": "Bengali",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "paneer",
+     120
+    ],
+    [
+     "semolina",
+     5
+    ],
+    [
+     "sugar",
+     60
+    ],
+    [
+     "water",
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Sandesh",
+   "region": "Bengali",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "paneer",
+     200
+    ],
+    [
+     "sugar",
+     60
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "pistachio",
+     5
+    ]
+   ]
+  },
+  {
+   "name": "Mishti doi",
+   "region": "Bengali",
+   "density": 1.1,
+   "loss": 250,
+   "ingredients": [
+    [
+     "milk",
+     500
+    ],
+    [
+     "sugar",
+     70
+    ],
+    [
+     "yogurt",
+     20
+    ]
+   ]
+  },
+  {
+   "name": "Chingri malai curry (prawn in coconut milk)",
+   "region": "Bengali",
+   "density": 1.0,
+   "loss": 30,
+   "ingredients": [
+    [
+     "shrimp_raw",
+     300
+    ],
+    [
+     "coconut_milk",
+     200
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "ghee",
+     15
+    ],
+    [
+     "mustard_oil",
+     15
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "green_chili",
+     4
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "water",
+     50
+    ]
+   ]
+  },
+  {
+   "name": "Bhoger khichuri",
+   "region": "Bengali",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_raw",
+     100
+    ],
+    [
+     "moong_raw",
+     70
+    ],
+    [
+     "cauliflower",
+     60
+    ],
+    [
+     "peas",
+     40
+    ],
+    [
+     "potato_raw",
+     60
+    ],
+    [
+     "ghee",
+     25
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     900
+    ]
+   ]
+  },
+  {
+   "name": "Begun bhaja (fried brinjal)",
+   "region": "Bengali",
+   "density": -1,
+   "loss": 40,
+   "ingredients": [
+    [
+     "eggplant",
+     250
+    ],
+    [
+     "oil",
+     40
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "chili_powder",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Cholar dal (Bengali chana dal)",
+   "region": "Bengali",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "chana_boiled",
+     250
+    ],
+    [
+     "coconut",
+     25
+    ],
+    [
+     "ghee",
+     10
+    ],
+    [
+     "sugar",
+     8
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "raisins",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Goan fish curry",
+   "region": "Goan",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "fish",
+     300
+    ],
+    [
+     "coconut",
+     80
+    ],
+    [
+     "tamarind",
+     15
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "chili_powder",
+     6
+    ],
+    [
+     "coriander_seed",
+     3
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "coconut_oil",
+     15
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     350
+    ]
+   ]
+  },
+  {
+   "name": "Pork vindaloo",
+   "region": "Goan",
+   "density": 0.95,
+   "loss": 100,
+   "ingredients": [
+    [
+     "pork",
+     400
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "garlic",
+     25
+    ],
+    [
+     "ginger",
+     15
+    ],
+    [
+     "chili_powder",
+     8
+    ],
+    [
+     "cumin",
+     3
+    ],
+    [
+     "tamarind",
+     10
+    ],
+    [
+     "oil",
+     35
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "pepper",
+     2
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "salt",
+     6
+    ],
+    [
+     "water",
+     200
+    ]
+   ]
+  },
+  {
+   "name": "Sol kadhi",
+   "region": "Goan",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "coconut_milk",
+     200
+    ],
+    [
+     "water",
+     350
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "green_chili",
+     2
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander_leaves",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Goan prawn curry",
+   "region": "Goan",
+   "density": 1.0,
+   "loss": 0,
+   "ingredients": [
+    [
+     "shrimp_raw",
+     300
+    ],
+    [
+     "coconut_milk",
+     150
+    ],
+    [
+     "tamarind",
+     10
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "chili_powder",
+     4
+    ],
+    [
+     "turmeric",
+     1
+    ],
+    [
+     "coconut_oil",
+     15
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "salt",
+     4
+    ],
+    [
+     "water",
+     150
+    ]
+   ]
+  },
+  {
+   "name": "Chicken xacuti",
+   "region": "Goan",
+   "density": 0.95,
+   "loss": 80,
+   "ingredients": [
+    [
+     "chicken_raw",
+     400
+    ],
+    [
+     "coconut",
+     80
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "sesame",
+     5
+    ],
+    [
+     "coriander_seed",
+     4
+    ],
+    [
+     "chili_powder",
+     6
+    ],
+    [
+     "pepper",
+     2
+    ],
+    [
+     "cardamom",
+     1
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "tamarind",
+     8
+    ],
+    [
+     "salt",
+     5
+    ],
+    [
+     "water",
+     250
     ]
    ]
   }

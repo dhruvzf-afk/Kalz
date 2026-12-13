@@ -32,8 +32,10 @@ public:
     // Food search: case-insensitive, every word must appear in the name.
     // Returns indexes into kFoods, best matches first (names starting with the first
     // word, shorter names first), at most maxResults. An empty query lists popular
-    // Indian foods first.
-    static std::vector<std::size_t> search(const std::string& query, std::size_t maxResults = 40);
+    // Indian foods first. region > 0 limits results to that region (kRegions); the
+    // region name also counts as part of the searchable text.
+    static std::vector<std::size_t> search(const std::string& query, int region = 0,
+                                           std::size_t maxResults = 40);
 
     // Diary changes
     void addEntry(const DiaryEntry& e);

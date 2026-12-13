@@ -48,6 +48,21 @@ int main() {
     CHECK(byName("Paneer (approximate)") != nullptr);
     CHECK(byName("Dal tadka (toor dal)") != nullptr);
 
+    // --- Regions ---
+    CHECK(kRegionCount >= 8 && std::string(kRegions[0]).empty());
+    for (int reg = 1; reg < kRegionCount; ++reg) {
+        auto inRegion = Tracker::search("", reg, 300);
+        CHECK(inRegion.size() >= 5);                                  // every chip has dishes
+        for (std::size_t i : inRegion) CHECK(kFoods[i].region == reg);
+    }
+    CHECK(!Tracker::search("sindhi").empty());                        // region name is searchable
+    CHECK(!Tracker::search("gujarati").empty());
+    CHECK(!Tracker::search("dal", 4, 50).empty());                   // Rajasthani dal
+    for (std::size_t i : Tracker::search("dal", 4, 50)) CHECK(kFoods[i].region == 4);
+    CHECK(byName("Dal pakwan (1 pakwan with chana dal)") != nullptr);
+    CHECK(byName("Laal maas (mutton in red chilli gravy)") != nullptr);
+    CHECK(byName("Vada pav (1 piece)") != nullptr);
+
     // --- Bowls ---
     const FoodRecord* rice = byName("White rice (chawal), cooked");
     CHECK(rice != nullptr);
