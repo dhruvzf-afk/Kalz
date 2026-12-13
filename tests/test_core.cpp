@@ -62,6 +62,9 @@ int main() {
     CHECK(byName("Dal pakwan (1 pakwan with chana dal)") != nullptr);
     CHECK(byName("Laal maas (mutton in red chilli gravy)") != nullptr);
     CHECK(byName("Vada pav (1 piece)") != nullptr);
+    CHECK(byName("Big Mac (McDonald's)") != nullptr);
+    CHECK(byName("Veg momos (6 pieces, steamed)") != nullptr);
+    CHECK(!Tracker::search("pizza", 10, 50).empty());
 
     // --- Bowls ---
     const FoodRecord* rice = byName("White rice (chawal), cooked");

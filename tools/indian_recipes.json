@@ -5800,6 +5800,682 @@
      250
     ]
    ]
+  },
+  {
+   "name": "Veg momos (6 pieces, steamed)",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "maida",
+     100
+    ],
+    [
+     "cabbage",
+     80
+    ],
+    [
+     "carrot",
+     30
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "ginger",
+     3
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "water",
+     45
+    ]
+   ]
+  },
+  {
+   "name": "Chicken momos (6 pieces, steamed)",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "maida",
+     100
+    ],
+    [
+     "chicken_raw",
+     100
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "cabbage",
+     20
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "ginger",
+     3
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "water",
+     45
+    ]
+   ]
+  },
+  {
+   "name": "Veg chowmein (hakka noodles)",
+   "region": "Fast food",
+   "density": 0.6,
+   "loss": 0,
+   "ingredients": [
+    [
+     "pasta_dry",
+     100
+    ],
+    [
+     "water",
+     150
+    ],
+    [
+     "cabbage",
+     60
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "capsicum",
+     40
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Instant masala noodles (prepared)",
+   "region": "Fast food",
+   "density": 0.95,
+   "loss": 0,
+   "ingredients": [
+    [
+     "pasta_dry",
+     70
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "salt",
+     3
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "water",
+     250
+    ]
+   ]
+  },
+  {
+   "name": "Veg fried rice (Indo-Chinese)",
+   "region": "Fast food",
+   "density": 0.7,
+   "loss": 0,
+   "ingredients": [
+    [
+     "rice_cooked",
+     250
+    ],
+    [
+     "oil",
+     20
+    ],
+    [
+     "carrot",
+     30
+    ],
+    [
+     "cabbage",
+     30
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "capsicum",
+     30
+    ],
+    [
+     "green_beans",
+     30
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Gobi Manchurian (dry)",
+   "region": "Fast food",
+   "density": 0.55,
+   "loss": 0,
+   "ingredients": [
+    [
+     "cauliflower",
+     250
+    ],
+    [
+     "maida",
+     30
+    ],
+    [
+     "cornmeal",
+     20
+    ],
+    [
+     "oil",
+     50
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Chilli paneer (dry)",
+   "region": "Fast food",
+   "density": 0.8,
+   "loss": 0,
+   "ingredients": [
+    [
+     "paneer",
+     200
+    ],
+    [
+     "capsicum",
+     60
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "cornmeal",
+     20
+    ],
+    [
+     "oil",
+     45
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "ginger",
+     5
+    ],
+    [
+     "green_chili",
+     5
+    ],
+    [
+     "sugar",
+     3
+    ],
+    [
+     "salt",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Chilli chicken (dry)",
+   "region": "Fast food",
+   "density": 0.85,
+   "loss": 90,
+   "ingredients": [
+    [
+     "chicken_raw",
+     300
+    ],
+    [
+     "cornmeal",
+     25
+    ],
+    [
+     "maida",
+     15
+    ],
+    [
+     "oil",
+     50
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "capsicum",
+     50
+    ],
+    [
+     "garlic",
+     10
+    ],
+    [
+     "ginger",
+     8
+    ],
+    [
+     "green_chili",
+     6
+    ],
+    [
+     "salt",
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Veg burger (aloo tikki, 1 piece)",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 12,
+   "ingredients": [
+    [
+     "maida",
+     70
+    ],
+    [
+     "milk",
+     10
+    ],
+    [
+     "butter",
+     4
+    ],
+    [
+     "sugar",
+     4
+    ],
+    [
+     "water",
+     30
+    ],
+    [
+     "potato_boiled",
+     80
+    ],
+    [
+     "peas",
+     15
+    ],
+    [
+     "cornmeal",
+     10
+    ],
+    [
+     "oil",
+     18
+    ],
+    [
+     "onion",
+     15
+    ],
+    [
+     "tomato",
+     15
+    ],
+    [
+     "cabbage",
+     10
+    ],
+    [
+     "cream",
+     10
+    ]
+   ]
+  },
+  {
+   "name": "Veg grilled sandwich (2 slices)",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 0,
+   "ingredients": [
+    [
+     "bread",
+     80
+    ],
+    [
+     "butter",
+     10
+    ],
+    [
+     "potato_boiled",
+     30
+    ],
+    [
+     "cucumber",
+     25
+    ],
+    [
+     "tomato",
+     25
+    ],
+    [
+     "onion",
+     10
+    ],
+    [
+     "paneer",
+     20
+    ]
+   ]
+  },
+  {
+   "name": "Paneer kathi roll",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 15,
+   "ingredients": [
+    [
+     "maida",
+     50
+    ],
+    [
+     "atta",
+     30
+    ],
+    [
+     "oil",
+     16
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "paneer",
+     80
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "capsicum",
+     25
+    ],
+    [
+     "yogurt",
+     15
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "lemon_juice",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Chicken kathi roll",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 40,
+   "ingredients": [
+    [
+     "maida",
+     50
+    ],
+    [
+     "atta",
+     30
+    ],
+    [
+     "oil",
+     16
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "chicken_raw",
+     100
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "capsicum",
+     25
+    ],
+    [
+     "yogurt",
+     15
+    ],
+    [
+     "chili_powder",
+     1
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "lemon_juice",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Egg roll (street style)",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 15,
+   "ingredients": [
+    [
+     "maida",
+     50
+    ],
+    [
+     "atta",
+     30
+    ],
+    [
+     "oil",
+     12
+    ],
+    [
+     "water",
+     40
+    ],
+    [
+     "egg_scrambled",
+     55
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "green_chili",
+     2
+    ],
+    [
+     "salt",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pani puri (6 pieces)",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 10,
+   "ingredients": [
+    [
+     "semolina",
+     30
+    ],
+    [
+     "atta",
+     10
+    ],
+    [
+     "oil",
+     15
+    ],
+    [
+     "water",
+     115
+    ],
+    [
+     "potato_boiled",
+     40
+    ],
+    [
+     "chana_boiled",
+     30
+    ],
+    [
+     "tamarind",
+     10
+    ],
+    [
+     "coriander_leaves",
+     10
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "cumin",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Masala french fries",
+   "region": "Fast food",
+   "density": -1,
+   "loss": 60,
+   "ingredients": [
+    [
+     "potato_raw",
+     200
+    ],
+    [
+     "oil",
+     30
+    ],
+    [
+     "salt",
+     2
+    ],
+    [
+     "chili_powder",
+     1
+    ]
+   ]
   }
  ]
 }

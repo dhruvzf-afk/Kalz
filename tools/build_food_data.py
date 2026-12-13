@@ -339,9 +339,65 @@ FNDDS_PICK = [
 ]
 
 # Ingredient keys used in tools/indian_recipes.json -> (source, regex, optional fixed density)
+# Fast food from the USDA SR Legacy data (restaurant chain items) and FNDDS (generic)
+FAST_SR = [
+    (r"McDONALD'S, BIG MAC$", "Big Mac (McDonald's)"),
+    (r"McDONALD'S, Hamburger$", "Hamburger (McDonald's)"),
+    (r"McDONALD'S, Cheeseburger$", "Cheeseburger (McDonald's)"),
+    (r"McDONALD'S, QUARTER POUNDER with Cheese$", "Quarter Pounder with cheese (McDonald's)"),
+    (r"McDONALD'S, McCHICKEN Sandwich$", "McChicken (McDonald's)"),
+    (r"McDONALD'S, FILET-O-FISH$", "Filet-O-Fish (McDonald's)"),
+    (r"McDONALD'S, Chicken McNUGGETS$", "Chicken McNuggets (McDonald's)"),
+    (r"McDONALD'S, french fries$", "French fries (McDonald's)"),
+    (r"McDONALD'S, Hash Brown$", "Hash brown (McDonald's)"),
+    (r"McDONALD'S, Egg McMUFFIN$", "Egg McMuffin (McDonald's)"),
+    (r"McDONALD'S, McFLURRY with OREO cookies$", "McFlurry with Oreo (McDonald's)"),
+    (r"McDONALD'S, Hot Fudge Sundae$", "Hot fudge sundae (McDonald's)"),
+    (r"BURGER KING, WHOPPER, with cheese$", "Whopper with cheese (Burger King)"),
+    (r"BURGER KING, Hamburger$", "Hamburger (Burger King)"),
+    (r"BURGER KING, french fries$", "French fries (Burger King)"),
+    (r"BURGER KING, Onion Rings$", "Onion rings (Burger King)"),
+    (r"BURGER KING, Vanilla Shake$", "Vanilla shake (Burger King)"),
+    (r"KFC, Popcorn Chicken$", "Popcorn chicken (KFC)"),
+    (r"KFC, Crispy Chicken Strips$", "Crispy chicken strips (KFC)"),
+    (r"KFC, Coleslaw$", "Coleslaw (KFC)"),
+    (r"KFC, biscuit$", "Biscuit (KFC)"),
+    (r"WENDY'S, Chicken Nuggets$", "Chicken nuggets (Wendy's)"),
+    (r"WENDY'S, french fries$", "French fries (Wendy's)"),
+    (r"WENDY'S, CLASSIC SINGLE Hamburger, with cheese$", "Classic single with cheese (Wendy's)"),
+    (r"TACO BELL, Bean Burrito$", "Bean burrito (Taco Bell)"),
+    (r"TACO BELL, Nachos Supreme$", "Nachos supreme (Taco Bell)"),
+    (r"TACO BELL, Soft Taco with steak$", "Soft taco with steak (Taco Bell)"),
+    (r"TACO BELL, BURRITO SUPREME with chicken$", "Burrito supreme with chicken (Taco Bell)"),
+    (r'PIZZA HUT 14" Cheese Pizza, Hand-Tossed Crust$', "Cheese pizza, hand-tossed (Pizza Hut)"),
+    (r'PIZZA HUT 14" Pepperoni Pizza, Pan Crust$', "Pepperoni pizza, pan crust (Pizza Hut)"),
+    (r"PIZZA HUT, breadstick, parmesan garlic$", "Garlic breadstick (Pizza Hut)"),
+    (r"DOMINO'S 14\" Cheese Pizza, Crunchy Thin Crust$", "Cheese pizza, thin crust (Domino's)"),
+    (r"ARBY'S, roast beef sandwich, classic$", "Roast beef sandwich (Arby's)"),
+    (r"Fast foods, nachos, with cheese$", "Nachos with cheese"),
+    (r"Fast foods, onion rings, breaded and fried$", "Onion rings"),
+    (r"Fast foods, fish sandwich, with tartar sauce$", "Fish sandwich"),
+    (r"Fast foods, quesadilla, with chicken$", "Chicken quesadilla"),
+    (r"Fast foods, chicken tenders$", "Chicken tenders"),
+    (r"Fast foods, shrimp, breaded and fried$", "Fried breaded shrimp"),
+    (r"Fast foods, burrito, with beans and cheese$", "Bean and cheese burrito"),
+]
+FAST_FNDDS = [
+    (r"Hot dog, NFS$", "Hot dog"),
+    (r"Soft drink, cola$", "Cola (soft drink)"),
+        (r"Pizza, cheese, stuffed crust$", "Cheese pizza, stuffed crust"),
+    
+    (r"Chicken nuggets, from fast food$", "Chicken nuggets"),
+    (r"Milk shake, fast food, flavors other than chocolate$", "Milkshake (vanilla)"),
+    (r"Milk shake, fast food, chocolate$", "Milkshake (chocolate)"),
+    (r"Grilled cheese sandwich, NFS$", "Grilled cheese sandwich"),
+    (r"Egg roll, with beef and/or pork$", "Egg roll"),
+    (r"Taco, meat, no cheese$", "Taco"),
+]
+
 # Region filter chips in the app. Index 0 means "no region".
 REGIONS = ["", "Everyday", "North Indian", "Gujarati", "Rajasthani", "Maharashtrian", "Sindhi",
-           "South Indian", "Bengali", "Goan"]
+           "South Indian", "Bengali", "Goan", "Fast food"]
 
 INGREDIENTS = {
     "water": ("zero", None),
@@ -369,6 +425,8 @@ INGREDIENTS = {
     "mustard_oil": ("sr", r"Oil, mustard$"),
     "chana_raw": ("sr", r"Chickpeas \(garbanzo beans, bengal gram\), mature seeds, raw$"),
     "moong_raw": ("sr", r"Mung beans, mature seeds, raw$"),
+    "pasta_dry": ("sr", r"Pasta, dry, enriched$"),
+    "bread": ("sr", r"Bread, white, commercially prepared \(includes soft bread crumbs\)$"),
     "capsicum": ("sr", r"Peppers, sweet, green, raw$"),
     "rice_cooked": ("sr", r"Rice, white, long-grain, regular, unenriched, cooked without salt$"),
     "rice_raw": ("sr", r"Rice, white, long-grain, regular, raw, unenriched$"),
@@ -607,6 +665,16 @@ def main():
         item = pick(sr, rx, "SR " + display, warn)
         if item:
             add(display, item["vec"], density_of(item), False, 2)
+
+    # 3b. Fast food
+    for rx, display in FAST_SR:
+        item = pick(sr, rx, "SR fast " + display, warn)
+        if item:
+            add(display, item["vec"], density_of(item), False, 2, "Fast food")
+    for rx, display in FAST_FNDDS:
+        item = pick(fndds, rx, "FNDDS fast " + display, warn)
+        if item:
+            add(display, item["vec"], density_of(item), False, 1, "Fast food")
 
     # 4. Foundation Foods (US generic foods)
     for item in foundation.values():
